@@ -34,6 +34,11 @@ vi.mock('@/utilities/products/getProductStaticParams', () => ({
   getProductStaticParams: async () => ({ categories: [], products: [] }),
 }))
 vi.mock('next/headers', () => ({ draftMode: mocks.draft }))
+// The detail page opts into request-time rendering before reading runtime config.
+vi.mock('next/server', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('next/server')>()),
+  connection: async () => undefined,
+}))
 // Metadata reads the brand from cached Site Settings; keep it out of these route tests.
 vi.mock('@/utilities/siteIdentity', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/utilities/siteIdentity')>()),
