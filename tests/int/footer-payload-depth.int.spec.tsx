@@ -23,7 +23,7 @@ describe('Footer Payload relationship depth', () => {
     getCachedFooterMock.mockResolvedValue({ id: 'footer', columns: [] })
     getCachedSiteSettingsMock.mockResolvedValue({
       id: 'site-settings',
-      siteName: 'Ecolitea',
+      siteName: 'Acme',
       newsletter: { enabled: false },
       socialLinks: [
         {
@@ -37,14 +37,14 @@ describe('Footer Payload relationship depth', () => {
               createdAt: '2026-09-01T00:00:00.000Z',
               updatedAt: '2026-09-01T01:02:03.000Z',
               filename: 'linkedin.svg',
-              url: 'https://media.ecolitea.com/linkedin.svg',
+              url: 'https://media.example.com/linkedin.svg',
               width: 24,
               height: 24,
             },
             createdAt: '2026-09-01T00:00:00.000Z',
             updatedAt: '2026-09-01T00:00:00.000Z',
           },
-          url: 'https://www.linkedin.com/company/ecolitea',
+          url: 'https://www.linkedin.com/company/example',
         },
       ],
     })
@@ -55,7 +55,7 @@ describe('Footer Payload relationship depth', () => {
     expect(getCachedSiteSettingsMock).toHaveBeenCalledOnce()
     const socialLink = screen.getByRole('link', { name: 'LinkedIn' })
     const icon = socialLink.querySelector('img')
-    expect(icon?.getAttribute('src')).toContain('https://media.ecolitea.com/linkedin.svg')
+    expect(icon?.getAttribute('src')).toContain('https://media.example.com/linkedin.svg')
     expect(icon?.getAttribute('width')).toBe('24')
     expect(icon?.getAttribute('height')).toBe('24')
     expect(document.querySelector('[data-footer-content="newsletter"]')).toBeNull()

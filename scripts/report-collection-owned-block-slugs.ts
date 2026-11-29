@@ -19,11 +19,11 @@ export function parseReportArguments(argv: string[]): Direction {
 export function assertLocalDatabaseURI(uri: string | undefined) {
   // Exact allowlist also excludes credentials, multi-host URIs and query options that
   // could redirect a nominally local URI to a replica-set member elsewhere.
-  if (uri !== 'mongodb://127.0.0.1:27017/ecolitea2')
+  if (uri !== 'mongodb://127.0.0.1:27017/gjx-luna')
     throw new Error(
-      'An explicit local DATABASE_URI=mongodb://127.0.0.1:27017/ecolitea2 is required; production and remote targets are forbidden.',
+      'An explicit local DATABASE_URI=mongodb://127.0.0.1:27017/gjx-luna is required; production and remote targets are forbidden.',
     )
-  return { host: '127.0.0.1', port: 27017, databaseName: 'ecolitea2' }
+  return { host: '127.0.0.1', port: 27017, databaseName: 'gjx-luna' }
 }
 
 export async function buildBlockSlugReport(adapter: MongooseAdapter, direction: Direction = 'up') {

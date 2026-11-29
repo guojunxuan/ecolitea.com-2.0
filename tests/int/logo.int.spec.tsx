@@ -30,10 +30,10 @@ import { buildSiteMetadata } from '@/utilities/buildSiteMetadata'
 
 const siteAsset = (overrides: Partial<SiteAsset> = {}): SiteAsset => ({
   id: 'brand-asset-id',
-  alt: 'Ecolitea',
+  alt: 'Acme',
   createdAt: '2026-09-01T00:00:00.000Z',
   updatedAt: '2026-09-01T01:02:03.000Z',
-  url: '/api/site-assets/file/ecolitea.svg',
+  url: '/api/site-assets/file/gjx-luna.svg',
   width: 1302,
   height: 296,
   ...overrides,
@@ -84,8 +84,8 @@ describe('resolveSiteAsset', () => {
 
   it('resolves a populated asset into cache-tagged presentation data', () => {
     expect(resolveSiteAsset(siteAsset())).toEqual({
-      src: '/api/site-assets/file/ecolitea.svg?2026-09-01T01%3A02%3A03.000Z',
-      alt: 'Ecolitea',
+      src: '/api/site-assets/file/gjx-luna.svg?2026-09-01T01%3A02%3A03.000Z',
+      alt: 'Acme',
       width: 1302,
       height: 296,
     })
@@ -96,11 +96,11 @@ describe('resolveSiteAsset', () => {
       resolveSiteAsset(
         siteAsset({
           filename: 'white logo.svg',
-          url: 'https://media.ecolitea.com/white logo.svg',
+          url: 'https://media.example.com/white logo.svg',
         }),
       ),
     ).toMatchObject({
-      src: 'https://media.ecolitea.com/white logo.svg?2026-09-01T01%3A02%3A03.000Z',
+      src: 'https://media.example.com/white logo.svg?2026-09-01T01%3A02%3A03.000Z',
     })
   })
 
@@ -183,8 +183,8 @@ describe('buildSiteMetadata', () => {
 describe('Logo', () => {
   it('renders the supplied SVG URL as a colorable mask', () => {
     const image: LogoImage = {
-      src: '/ecolitea.svg',
-      alt: 'Ecolitea',
+      src: '/gjx-luna.svg',
+      alt: 'Acme',
       width: 1302,
       height: 296,
     }
@@ -192,10 +192,10 @@ describe('Logo', () => {
 
     const logo = getByRole('img')
 
-    expect(logo.getAttribute('aria-label')).toBe('Ecolitea')
+    expect(logo.getAttribute('aria-label')).toBe('Acme')
     expect(logo.getAttribute('data-slot')).toBe('logo')
     expect(logo.classList).toContain(logoStyles.logo)
-    expect(logo.getAttribute('style')).toContain('--logo-url: url("/ecolitea.svg")')
+    expect(logo.getAttribute('style')).toContain('--logo-url: url("/gjx-luna.svg")')
     expect(logo.getAttribute('style')).toContain('--logo-aspect-ratio: 1302 / 296')
     expect(logo.className).not.toMatch(/\b(?:block|w-auto|max-w-full)\b/)
     expect(logo.className).toContain('h-7')
@@ -222,7 +222,7 @@ describe('branding integration', () => {
   } = {}) => {
     const siteSettings = {
       id: 'site-settings',
-      siteName: 'Ecolitea',
+      siteName: 'Acme',
       logo,
     }
 
@@ -243,7 +243,7 @@ describe('branding integration', () => {
         width: 1302,
         height: 296,
       },
-      siteName: 'Ecolitea',
+      siteName: 'Acme',
     })
   })
 
@@ -264,7 +264,7 @@ describe('branding integration', () => {
 
   it('keeps the Header desktop home link from shrinking the logo', () => {
     const { getAllByRole } = render(
-      <HeaderClient logo={primaryLogo} menuCta={null} navItems={[]} siteName="Ecolitea" />,
+      <HeaderClient logo={primaryLogo} menuCta={null} navItems={[]} siteName="Acme" />,
     )
 
     const homeLink = getAllByRole('link', { name: 'Primary logo' }).find((link) =>
@@ -280,11 +280,11 @@ describe('branding integration', () => {
 
   it('falls back to Site Name when no Header logo presentation data resolves', () => {
     const { getAllByRole } = render(
-      <HeaderClient logo={null} menuCta={null} navItems={[]} siteName="Ecolitea" />,
+      <HeaderClient logo={null} menuCta={null} navItems={[]} siteName="Acme" />,
     )
 
     expect(
-      getAllByRole('link', { name: 'Ecolitea' }).every((link) => link.getAttribute('href') === '/'),
+      getAllByRole('link', { name: 'Acme' }).every((link) => link.getAttribute('href') === '/'),
     ).toBe(true)
   })
 

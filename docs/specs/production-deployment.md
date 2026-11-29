@@ -1,4 +1,4 @@
-# Ecolitea Production Deployment Specification
+# GJX Luna Production Deployment Specification
 
 ## Documentation policy
 
@@ -38,7 +38,7 @@
 1. CI is manually dispatched on a development branch, starts MongoDB 7, then runs integration tests, E2E tests, TypeScript checking, and a production build.
 2. Release is manually dispatched from `main`, repeats validation, and builds a Docker image.
 3. A successful release creates a Git tag, pushes version, commit-SHA, and `latest` tags to GHCR, and creates a GitHub Release.
-4. The server operator changes `IMAGE_TAG` in `.env`, then runs `docker compose pull ecolitea` and `docker compose up -d --no-deps ecolitea`.
+4. The server operator changes `IMAGE_TAG` in `.env`, then runs `docker compose pull gjx-luna` and `docker compose up -d --no-deps gjx-luna`.
 5. The application waits for the MongoDB healthcheck. MongoDB and its named volume are not recreated during an application-only release.
 
 ## Operational safety
@@ -47,4 +47,4 @@
 - The app and MongoDB have healthchecks and restart policies.
 - Seeding remains explicitly manual and destructive.
 - No deployment command automatically deletes or migrates production data.
-- A MongoDB container named `ecolitea-mongodb-2` is already running. Treat it and its data as user-owned; inspect it read-only before deciding whether the new Compose project adopts its network/volume or runs alongside it.
+- A MongoDB container named `gjx-luna-mongodb-2` is already running. Treat it and its data as user-owned; inspect it read-only before deciding whether the new Compose project adopts its network/volume or runs alongside it.

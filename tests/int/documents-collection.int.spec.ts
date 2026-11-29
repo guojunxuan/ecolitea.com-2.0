@@ -65,7 +65,7 @@ describe('Documents uploads through real Payload Local API', () => {
   let directory: string
   let databaseURI: string
   beforeAll(async () => {
-    databaseURI = createIsolatedTestDatabaseURI(`ecolitea2-documents-test-${randomUUID()}`)
+    databaseURI = createIsolatedTestDatabaseURI(`gjx-luna-documents-test-${randomUUID()}`)
     directory = await mkdtemp(path.join(tmpdir(), 'documents-api-'))
     console.info(
       `Documents tests target database: ${databaseURI}; storage: ${directory}; DISABLE_R2_STORAGE=${process.env.DISABLE_R2_STORAGE}`,

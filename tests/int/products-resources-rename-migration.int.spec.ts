@@ -32,7 +32,7 @@ describe('product resources rename plan', () => {
 const fakeAdapter = (
   products: Record<string, unknown>[],
   versions: Record<string, unknown>[],
-  databaseName = 'ecolitea2-test',
+  databaseName = 'gjx-luna-test',
 ) => {
   const collection = (collectionName: string, docs: Record<string, unknown>[]) => ({
     collectionName,

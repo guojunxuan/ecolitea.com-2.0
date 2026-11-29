@@ -28,7 +28,7 @@ describe('quote-requests collection', () => {
   beforeAll(async () => {
     serverEnv.TURNSTILE_SECRET_KEY = '1x0000000000000000000000000000000AA'
     serverEnv.QUOTE_IP_HASH_SALT = salt
-    const databaseName = `ecolitea2-quote-requests-${randomUUID()}`
+    const databaseName = `gjx-luna-quote-requests-${randomUUID()}`
     const databaseURI = createIsolatedTestDatabaseURI(databaseName)
     console.info(`Quote request test target: ${databaseURI}`)
     const config = await buildConfig({

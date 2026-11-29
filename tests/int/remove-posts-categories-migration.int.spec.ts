@@ -82,7 +82,7 @@ describe('Remove Posts and Categories document planner', () => {
 })
 
 describe('Remove Posts and Categories MongoDB migration', () => {
-  const databaseName = 'ecolitea2-test-remove-posts-categories'
+  const databaseName = 'gjx-luna-test-remove-posts-categories'
   const databaseURI = createIsolatedTestDatabaseURI(databaseName)
   let payload: Payload
   let adapter: MongooseAdapter

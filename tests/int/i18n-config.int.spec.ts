@@ -14,7 +14,7 @@ const targetLocales = defaults.targetLocales.map(({ code, label, status }) => ({
 const regions = defaults.regions
 
 const base = {
-  DATABASE_URI: 'mongodb://127.0.0.1:27017/ecolitea2-test-phase4-env',
+  DATABASE_URI: 'mongodb://127.0.0.1:27017/gjx-luna-test-phase4-env',
   PAYLOAD_SECRET: 'phase2-test-secret',
   NEXT_PUBLIC_SERVER_URL: 'https://server.example.invalid',
   CRON_SECRET: 'phase2-test-cron',

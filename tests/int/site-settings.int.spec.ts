@@ -294,7 +294,7 @@ describe('Site Settings Global', () => {
   )
 
   it('accepts only absolute HTTP and HTTPS social URLs', () => {
-    expect(validateAbsoluteHttpURL('https://www.linkedin.com/company/ecolitea')).toBe(true)
+    expect(validateAbsoluteHttpURL('https://www.linkedin.com/company/example')).toBe(true)
     expect(validateAbsoluteHttpURL('http://example.com/profile')).toBe(true)
     expect(validateAbsoluteHttpURL(undefined)).toBe('This field is required.')
     expect(validateAbsoluteHttpURL('')).toBe('This field is required.')

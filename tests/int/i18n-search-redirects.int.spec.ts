@@ -29,8 +29,8 @@ vi.mock('@/i18n/getI18nSettings', async () => {
 })
 
 describe('translated search and redirect destinations (isolated MongoDB)', () => {
-  const name = `ecolitea2-test-phase4-search-${randomUUID().slice(0, 8)}`
-  const url = createIsolatedTestDatabaseURI(name, 'mongodb://127.0.0.1:27017/ecolitea2-test-phase4')
+  const name = `gjx-luna-test-phase4-search-${randomUUID().slice(0, 8)}`
+  const url = createIsolatedTestDatabaseURI(name, 'mongodb://127.0.0.1:27017/gjx-luna-test-phase4')
   let payload: Payload
   const config = buildConfig({
     secret: 'phase3-search-only-test-secret-at-least-32-characters',

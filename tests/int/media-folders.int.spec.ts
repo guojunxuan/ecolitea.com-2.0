@@ -14,7 +14,7 @@ import { createIsolatedTestDatabaseURI } from '../helpers/isolatedDatabase'
 describe('native Media folders', () => {
   let payload: Payload
   beforeAll(async () => {
-    const name = `ecolitea2-media-folders-${randomUUID()}`
+    const name = `gjx-luna-media-folders-${randomUUID()}`
     const url = createIsolatedTestDatabaseURI(name)
     console.info(
       `Media folders target: ${url}; DISABLE_R2_STORAGE=true; no storage plugins, local storage disabled`,

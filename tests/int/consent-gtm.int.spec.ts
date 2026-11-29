@@ -13,7 +13,7 @@ beforeEach(() => {
   vi.useFakeTimers()
   delete window.dataLayer
   delete window.gtag
-  document.querySelectorAll('script[data-ecolitea-gtm]').forEach((script) => script.remove())
+  document.querySelectorAll('script[data-gjx-luna-gtm]').forEach((script) => script.remove())
   for (const cookie of document.cookie.split(';'))
     document.cookie = `${cookie.split('=')[0].trim()}=; Path=/; Max-Age=0`
 })
@@ -64,14 +64,14 @@ describe('Consent Mode Basic and GTM', () => {
     'does not load for undecided or rejected consent',
     (consent) => {
       applyConsent(consent, 'GTM-TEST000', false)
-      expect(document.querySelector('script[data-ecolitea-gtm]')).toBeNull()
+      expect(document.querySelector('script[data-gjx-luna-gtm]')).toBeNull()
     },
   )
   it('injects one async script and pushes gtm.start after consent defaults and update', () => {
     applyConsent(state, 'GTM-TEST000', false)
     applyConsent(state, 'GTM-TEST000', false)
     loadGtm('GTM-TEST000')
-    const scripts = document.querySelectorAll<HTMLScriptElement>('script[data-ecolitea-gtm]')
+    const scripts = document.querySelectorAll<HTMLScriptElement>('script[data-gjx-luna-gtm]')
     expect(scripts).toHaveLength(1)
     expect(scripts[0].src).toBe('https://www.googletagmanager.com/gtm.js?id=GTM-TEST000')
     expect(scripts[0].async).toBe(true)
@@ -88,7 +88,7 @@ describe('Consent Mode Basic and GTM', () => {
       applyConsent(state, id, false)
       loadGtm(id)
     }
-    expect(document.querySelector('script[data-ecolitea-gtm]')).toBeNull()
+    expect(document.querySelector('script[data-gjx-luna-gtm]')).toBeNull()
   })
   it('revokes consent without reloading the script and deletes controlled Google cookies', () => {
     applyConsent(state, 'GTM-TEST000', false)
@@ -100,7 +100,7 @@ describe('Consent Mode Basic and GTM', () => {
     applyConsent({ ...state, analytics: false }, 'GTM-TEST000', false)
     expect(document.cookie).toBe('unrelated=keep')
     expect(setter.mock.calls.some(([value]) => value.includes('Domain='))).toBe(true)
-    expect(document.querySelectorAll('script[data-ecolitea-gtm]')).toHaveLength(1)
+    expect(document.querySelectorAll('script[data-gjx-luna-gtm]')).toHaveLength(1)
     expect(commands().at(-1)?.[2]).toEqual({
       analytics_storage: 'denied',
       ad_storage: 'denied',

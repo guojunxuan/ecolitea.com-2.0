@@ -81,7 +81,7 @@ function fixture(main: Document[] = [], versions: Document[] = []) {
     db: {
       collections: { products: { collection: handles.products } },
       versions: { products: { collection: handles._products_versions } },
-      connection: { host: '127.0.0.1', port: 27017, db: { databaseName: 'ecolitea2-test' } },
+      connection: { host: '127.0.0.1', port: 27017, db: { databaseName: 'gjx-luna-test' } },
     },
     logger: { info: vi.fn() },
   }
@@ -500,18 +500,18 @@ describe('read-only CLI and target guard', () => {
     expect(parseReportArguments(['--', '--direction=down'])).toBe('down')
     for (const args of [['--apply'], ['--execute'], ['--direction=up', '--direction=up']])
       expect(() => parseReportArguments(args)).toThrow()
-    expect(assertLocalDatabaseURI('mongodb://127.0.0.1:27017/ecolitea2')).toEqual({
+    expect(assertLocalDatabaseURI('mongodb://127.0.0.1:27017/gjx-luna')).toEqual({
       host: '127.0.0.1',
       port: 27017,
-      databaseName: 'ecolitea2',
+      databaseName: 'gjx-luna',
     })
     for (const uri of [
       undefined,
-      'mongodb://remote/ecolitea2',
+      'mongodb://remote/gjx-luna',
       'mongodb://127.0.0.1:27017/production',
-      'mongodb://user:secret@127.0.0.1:27017/ecolitea2',
-      'mongodb://127.0.0.1:27017/ecolitea2?replicaSet=x',
-      'mongodb://127.0.0.1:27017,remote:27017/ecolitea2',
+      'mongodb://user:secret@127.0.0.1:27017/gjx-luna',
+      'mongodb://127.0.0.1:27017/gjx-luna?replicaSet=x',
+      'mongodb://127.0.0.1:27017,remote:27017/gjx-luna',
     ])
       expect(() => assertLocalDatabaseURI(uri)).toThrow()
   })

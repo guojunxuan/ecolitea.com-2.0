@@ -20,7 +20,7 @@ test('first visit stays denied without a Google request; rejection survives relo
   const banner = page.getByRole('region', { name: 'Cookie consent' })
   await expect(banner).toBeVisible()
   expect(gtmRequests).toHaveLength(0)
-  await expect(page.locator('script[data-ecolitea-gtm]')).toHaveCount(0)
+  await expect(page.locator('script[data-gjx-luna-gtm]')).toHaveCount(0)
   await banner.getByRole('button', { name: 'Reject optional' }).click()
   await expect(banner).toHaveCount(0)
   await page.reload()
@@ -39,7 +39,7 @@ test('acceptance loads GTM once across client navigation', async ({ page }) => {
     .getByRole('link', { name: 'Brewing', exact: true })
     .click()
   await expect(page.getByRole('heading', { name: 'Brewing Blogs' })).toBeVisible()
-  await expect(page.locator('script[data-ecolitea-gtm]')).toHaveCount(1)
+  await expect(page.locator('script[data-gjx-luna-gtm]')).toHaveCount(1)
   expect(gtmRequests).toHaveLength(1)
 })
 

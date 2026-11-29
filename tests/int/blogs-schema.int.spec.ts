@@ -136,7 +136,7 @@ describe('Blogs through the isolated Payload Local API', () => {
     const { Blogs } = await import('@/collections/Blogs')
     const { BlogCategories } = await import('@/collections/BlogCategories')
     const { Users } = await import('@/collections/Users')
-    const databaseName = `ecolitea2-blogs-schema-${randomUUID()}`
+    const databaseName = `gjx-luna-blogs-schema-${randomUUID()}`
     const url = createIsolatedTestDatabaseURI(databaseName)
     console.info(
       `Blogs schema target: ${url}; DISABLE_R2_STORAGE=${process.env.DISABLE_R2_STORAGE}; no storage plugins, local uploads disabled`,

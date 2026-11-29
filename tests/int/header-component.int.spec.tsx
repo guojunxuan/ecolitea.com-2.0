@@ -26,20 +26,20 @@ import { Header } from '@/Header/Component'
 const headerData: HeaderData = { id: 'header', navItems: [] }
 const navigation: HeaderNavigationData = { menuCta: null, navItems: [] }
 const logoAsset: SiteAsset = {
-  alt: 'Ecolitea mark',
+  alt: 'Acme mark',
   createdAt: '2026-09-01T00:00:00.000Z',
   height: 296,
   id: 'logo',
   updatedAt: '2026-09-01T01:02:03.000Z',
-  url: '/api/site-assets/file/ecolitea.svg',
+  url: '/api/site-assets/file/gjx-luna.svg',
   width: 1302,
 }
 const siteSettings: SiteSettings = {
   translationMonthlyCharLimit: 450000,
   address: 'Shanghai, China',
   id: 'site-settings',
-  legalCompanyName: 'Ecolitea Limited',
-  siteName: 'Ecolitea',
+  legalCompanyName: 'Acme Limited',
+  siteName: 'Acme',
   siteDescription: 'Sustainable tea systems.',
   logo: logoAsset,
   newsletter: {
@@ -92,14 +92,14 @@ describe('Header server boundary', () => {
     expect(element.type).toBe(HeaderClient)
     expect(element.props).toEqual({
       logo: {
-        alt: 'Ecolitea mark',
+        alt: 'Acme mark',
         height: 296,
-        src: '/api/site-assets/file/ecolitea.svg?2026-09-01T01%3A02%3A03.000Z',
+        src: '/api/site-assets/file/gjx-luna.svg?2026-09-01T01%3A02%3A03.000Z',
         width: 1302,
       },
       menuCta: null,
       navItems: [],
-      siteName: 'Ecolitea',
+      siteName: 'Acme',
     })
     expect(() => JSON.stringify(element.props)).not.toThrow()
   })
@@ -115,15 +115,15 @@ describe('Header server boundary', () => {
     const element = await Header()
 
     expect(element.props.logo).toBeNull()
-    expect(element.props.siteName).toBe('Ecolitea')
+    expect(element.props.siteName).toBe('Acme')
   })
 })
 
 describe('HeaderClient', () => {
   it('renders Site Name as the home brand when no logo resolves', () => {
-    render(<HeaderClient {...navigation} logo={null} siteName="Ecolitea" />)
+    render(<HeaderClient {...navigation} logo={null} siteName="Acme" />)
 
-    const brandLinks = screen.getAllByRole('link', { name: 'Ecolitea' })
+    const brandLinks = screen.getAllByRole('link', { name: 'Acme' })
     expect(brandLinks).toHaveLength(2)
     expect(brandLinks.every((link) => link.getAttribute('href') === '/')).toBe(true)
     expect(brandLinks[0]?.className).toContain('desktopBrandLink')
@@ -137,7 +137,7 @@ describe('HeaderClient', () => {
 
   it('starts transparent and changes its surface only after the 30px threshold', () => {
     Object.defineProperty(window, 'scrollY', { configurable: true, value: 0, writable: true })
-    const { container } = render(<HeaderClient {...navigation} logo={null} siteName="Ecolitea" />)
+    const { container } = render(<HeaderClient {...navigation} logo={null} siteName="Acme" />)
     const surface = container.querySelector('[data-scrolled]') as HTMLElement
 
     expect(surface.getAttribute('data-scrolled')).toBe('false')
@@ -174,7 +174,7 @@ describe('HeaderClient', () => {
       ],
     }
     const { container } = render(
-      <HeaderClient {...desktopNavigation} logo={null} siteName="Ecolitea" />,
+      <HeaderClient {...desktopNavigation} logo={null} siteName="Acme" />,
     )
     const surface = container.querySelector('[data-scrolled]') as HTMLElement
 

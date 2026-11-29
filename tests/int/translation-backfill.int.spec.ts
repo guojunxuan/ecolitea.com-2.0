@@ -16,8 +16,8 @@ const locales: readonly LocaleConfig[] = [
 ]
 
 describe('translation backfill (isolated MongoDB)', () => {
-  const name = `ecolitea2-test-phase4-backfill-${randomUUID().slice(0, 8)}`
-  const url = createIsolatedTestDatabaseURI(name, 'mongodb://127.0.0.1:27017/ecolitea2-test-phase4')
+  const name = `gjx-luna-test-phase4-backfill-${randomUUID().slice(0, 8)}`
+  const url = createIsolatedTestDatabaseURI(name, 'mongodb://127.0.0.1:27017/gjx-luna-test-phase4')
   const translate = vi.fn(stubTranslationProvider.translate)
   let payload: Payload
   let now = new Date('2026-11-15T00:00:00Z')
@@ -401,7 +401,7 @@ describe('backfill command safety', () => {
       locale: 'de',
       dryRun: true,
     })
-    expect(() => inspectBackfillTarget('mongodb://127.0.0.1:27017/ecolitea2')).toThrow('developer')
+    expect(() => inspectBackfillTarget('mongodb://127.0.0.1:27017/gjx-luna')).toThrow('developer')
     expect(() => inspectBackfillTarget('mongodb://server/site')).toThrow('--confirm-non-test')
     expect(() => inspectBackfillTarget('mongodb://server/site', 'wrong')).toThrow(
       '--confirm-non-test=site',
@@ -409,8 +409,8 @@ describe('backfill command safety', () => {
     expect(inspectBackfillTarget('mongodb://user:secret@server/site', 'site').database).toBe(
       'server/site',
     )
-    expect(inspectBackfillTarget('mongodb://127.0.0.1:27017/ecolitea2-test-phase4').database).toBe(
-      '127.0.0.1:27017/ecolitea2-test-phase4',
+    expect(inspectBackfillTarget('mongodb://127.0.0.1:27017/gjx-luna-test-phase4').database).toBe(
+      '127.0.0.1:27017/gjx-luna-test-phase4',
     )
   })
 })

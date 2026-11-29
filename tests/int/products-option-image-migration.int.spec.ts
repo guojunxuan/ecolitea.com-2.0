@@ -67,7 +67,7 @@ function fixture(main: Document[] = [], versions: Document[] = []) {
     db: {
       collections: { products: { collection: handles.products } },
       versions: { products: { collection: handles._products_versions } },
-      connection: { host: '127.0.0.1', port: 27017, db: { databaseName: 'ecolitea2-test' } },
+      connection: { host: '127.0.0.1', port: 27017, db: { databaseName: 'gjx-luna-test' } },
     },
     logger: { info: vi.fn() },
   }

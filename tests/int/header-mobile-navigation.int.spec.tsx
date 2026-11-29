@@ -76,7 +76,7 @@ const navigation: HeaderNavigationData = {
   ],
 }
 
-const logo: LogoImage = { alt: 'Ecolitea', height: 40, src: '/media/ecolitea.svg', width: 160 }
+const logo: LogoImage = { alt: 'Acme', height: 40, src: '/media/gjx-luna.svg', width: 160 }
 
 class MediaQueryListMock {
   matches = false
@@ -154,7 +154,7 @@ describe('MobileNav', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Navigation' })
     expect(within(dialog).getByRole('button', { name: 'Close navigation' })).toBe(menuButton)
-    expect(within(dialog).getByRole('link', { name: 'Ecolitea' })).toBeTruthy()
+    expect(within(dialog).getByRole('link', { name: 'Acme' })).toBeTruthy()
     expect(within(dialog).getByRole('link', { name: 'Search' })).toBeTruthy()
     expect(dialog.querySelector('[data-mobile-navigation-surface="true"]')).toBeTruthy()
     expect(within(dialog).getByTestId('mobile-navigation-root')).toBeTruthy()
@@ -287,7 +287,7 @@ describe('MobileNav', () => {
       <HeaderNav
         {...navigation}
         logo={logo}
-        siteName="Ecolitea"
+        siteName="Acme"
       />,
     )
     fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }))
@@ -309,7 +309,7 @@ describe('MobileNav', () => {
       <HeaderNav
         {...navigation}
         logo={logo}
-        siteName="Ecolitea"
+        siteName="Acme"
       />,
     )
     const desktopRoot = container.querySelector<HTMLElement>('[data-desktop-nav-root="true"]')

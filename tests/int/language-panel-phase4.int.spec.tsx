@@ -90,7 +90,7 @@ describe('Phase 4 language panel', () => {
   })
 
   it('opens the language view inside the mobile menu without closing it', () => {
-    render(<MobileNav menuCta={null} navItems={[]} siteName="Ecolitea" />)
+    render(<MobileNav menuCta={null} navItems={[]} siteName="Acme" />)
     expect(screen.queryByRole('button', { name: 'Region & language' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }))
     const entry = screen.getByRole('button', { name: /Global EN/ })

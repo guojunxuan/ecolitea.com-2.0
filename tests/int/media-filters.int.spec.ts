@@ -83,7 +83,7 @@ describe('Media reference constraints through Local API', () => {
   let videoID: string
   let pdfID: string
   beforeAll(async () => {
-    const databaseName = `ecolitea2-media-filters-${randomUUID()}`
+    const databaseName = `gjx-luna-media-filters-${randomUUID()}`
     const url = createIsolatedTestDatabaseURI(databaseName)
     console.info(`Media filters target: ${url}; no storage plugins, upload storage disabled`)
     payload = await getPayload({
@@ -280,7 +280,7 @@ describe('Media upload errors through the real Local API pipeline', () => {
   let payload: Payload
   let mediaID: string
   beforeAll(async () => {
-    const databaseName = `ecolitea2-media-uploads-${randomUUID()}`
+    const databaseName = `gjx-luna-media-uploads-${randomUUID()}`
     const url = createIsolatedTestDatabaseURI(databaseName)
     console.info(
       `Media upload error target: ${url}; no storage plugins, local upload storage disabled`,

@@ -91,8 +91,8 @@ describe('frontend dictionary source', () => {
 })
 
 describe('dictionary Jobs and last-ready reads (isolated MongoDB)', () => {
-  const name = `ecolitea2-test-phase4-dictionary-${randomUUID().slice(0, 8)}`
-  const url = createIsolatedTestDatabaseURI(name, 'mongodb://127.0.0.1:27017/ecolitea2-test-phase4')
+  const name = `gjx-luna-test-phase4-dictionary-${randomUUID().slice(0, 8)}`
+  const url = createIsolatedTestDatabaseURI(name, 'mongodb://127.0.0.1:27017/gjx-luna-test-phase4')
   let payload: Payload
   const priorWorker = serverEnv.JOBS_AUTORUN
   const priorInit = vi.fn(async (_payload: Payload) => undefined)

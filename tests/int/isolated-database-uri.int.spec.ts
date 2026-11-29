@@ -6,19 +6,19 @@ describe('isolated integration database URI', () => {
   it('keeps the configured local host and port while replacing the database name', () => {
     expect(
       createIsolatedTestDatabaseURI(
-        'ecolitea2-assets-run',
-        'mongodb://127.0.0.1:27119/ecolitea2-feature-blogs-int',
+        'gjx-luna-assets-run',
+        'mongodb://127.0.0.1:27119/gjx-luna-feature-blogs-int',
       ),
-    ).toBe('mongodb://127.0.0.1:27119/ecolitea2-assets-run')
+    ).toBe('mongodb://127.0.0.1:27119/gjx-luna-assets-run')
     expect(
-      createIsolatedTestDatabaseURI('ecolitea2-assets-run', 'mongodb://127.0.0.1:27017/ecolitea-ci'),
-    ).toBe('mongodb://127.0.0.1:27017/ecolitea2-assets-run')
+      createIsolatedTestDatabaseURI('gjx-luna-assets-run', 'mongodb://127.0.0.1:27017/gjx-luna-ci'),
+    ).toBe('mongodb://127.0.0.1:27017/gjx-luna-assets-run')
   })
 
   it('refuses developer and nonlocal database targets', () => {
-    expect(() => createIsolatedTestDatabaseURI('isolated', 'mongodb://127.0.0.1:27017/ecolitea2'))
+    expect(() => createIsolatedTestDatabaseURI('isolated', 'mongodb://127.0.0.1:27017/gjx-luna'))
       .toThrow('dedicated test database')
-    expect(() => createIsolatedTestDatabaseURI('isolated', 'mongodb://db.example.com:27017/ecolitea2-test'))
+    expect(() => createIsolatedTestDatabaseURI('isolated', 'mongodb://db.example.com:27017/gjx-luna-test'))
       .toThrow('local MongoDB')
   })
 })

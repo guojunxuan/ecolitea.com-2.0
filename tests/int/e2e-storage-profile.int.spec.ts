@@ -13,7 +13,7 @@ it.each(['true', 'false'])(
   async (disabled) => {
     process.env.DISABLE_R2_STORAGE = disabled
     process.env.PLAYWRIGHT_E2E_RUN_ID = 'storage-profile-check'
-    process.env.DATABASE_URI = 'mongodb://127.0.0.1:27017/ecolitea2-storage-profile-check-e2e'
+    process.env.DATABASE_URI = 'mongodb://127.0.0.1:27017/gjx-luna-storage-profile-check-e2e'
     const { default: config } = await import('../../playwright.config')
     expect(config.testIgnore).toEqual(
       disabled === 'false' ? ['**/media-documents.e2e.spec.ts'] : undefined,

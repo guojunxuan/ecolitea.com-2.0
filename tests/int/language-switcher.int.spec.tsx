@@ -218,14 +218,14 @@ describe('Header language switcher', () => {
       PHASE3_I18N_FIXTURE: 'true',
       PLAYWRIGHT_TEST: 'true',
       DISABLE_R2_STORAGE: 'true',
-      DATABASE_URI: 'mongodb://127.0.0.1:27017/ecolitea2-test-phase3',
+      DATABASE_URI: 'mongodb://127.0.0.1:27017/gjx-luna-test-phase3',
     }
     expect(assertPhase3I18nFixtureEnvironment(env)).toBe(true)
     for (const changes of [
       { PLAYWRIGHT_TEST: 'false' },
       { DISABLE_R2_STORAGE: 'false' },
-      { DATABASE_URI: 'mongodb://127.0.0.1:27017/ecolitea2' },
-      { DATABASE_URI: 'mongodb://remote.example.invalid/ecolitea2-test-phase3' },
+      { DATABASE_URI: 'mongodb://127.0.0.1:27017/gjx-luna' },
+      { DATABASE_URI: 'mongodb://remote.example.invalid/gjx-luna-test-phase3' },
     ]) {
       expect(() => assertPhase3I18nFixtureEnvironment({ ...env, ...changes })).toThrow(
         /fixtures require/i,

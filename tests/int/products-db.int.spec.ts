@@ -82,7 +82,7 @@ describe('Products through isolated Payload Local API', () => {
 
   beforeAll(async () => {
     expect(process.env.DISABLE_R2_STORAGE).toBe('true')
-    const databaseName = `ecolitea2-products-int-${randomUUID()}`
+    const databaseName = `gjx-luna-products-int-${randomUUID()}`
     const url = createIsolatedTestDatabaseURI(databaseName)
     databaseURL = url
     process.stdout.write(`Products DB test target: ${url}; storage: local disabled, R2 disabled\n`)

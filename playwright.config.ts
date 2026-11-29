@@ -23,7 +23,7 @@ const parseTestPort = (value: string | undefined, name: string, fallback: number
 
 const developerDatabaseURI = process.env.DATABASE_URI
 const e2eDatabaseBaseURI =
-  process.env.E2E_DATABASE_URI ?? 'mongodb://127.0.0.1:27017/ecolitea2-phase4-e2e'
+  process.env.E2E_DATABASE_URI ?? 'mongodb://127.0.0.1:27017/gjx-luna-phase4-e2e'
 const e2ePort = parseTestPort(process.env.PLAYWRIGHT_PORT, 'PLAYWRIGHT_PORT', 3001)
 const e2eStoragePort = parseTestPort(
   process.env.PLAYWRIGHT_STORAGE_PORT,

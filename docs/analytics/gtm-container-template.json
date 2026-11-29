@@ -5,11 +5,11 @@
     "accountId": "0",
     "containerId": "0",
     "containerVersionId": "0",
-    "name": "Ecolitea local test – GA4 events",
+    "name": "GJX Luna local test – GA4 events",
     "container": {
       "accountId": "0",
       "containerId": "0",
-      "name": "Ecolitea local test",
+      "name": "GJX Luna local test",
       "publicId": "GTM-XXXXXXX",
       "usageContext": [
         "WEB"

@@ -12,8 +12,8 @@ import {
 } from '../../scripts/scan-reserved-slugs'
 import { createIsolatedTestDatabaseURI } from '../helpers/isolatedDatabase'
 
-const name = `ecolitea2-test-phase3-slug-scan-${randomUUID().slice(0, 8)}`
-const url = createIsolatedTestDatabaseURI(name, 'mongodb://127.0.0.1:27017/ecolitea2-test')
+const name = `gjx-luna-test-phase3-slug-scan-${randomUUID().slice(0, 8)}`
+const url = createIsolatedTestDatabaseURI(name, 'mongodb://127.0.0.1:27017/gjx-luna-test')
 
 describe('reserved slug scan safety', () => {
   it('requires explicit confirmation for every database', () => {
@@ -34,7 +34,7 @@ describe('reserved slug scan safety', () => {
 
   it('always refuses the developer database', () => {
     expect(() =>
-      parseScanArguments(['--confirm', '--confirm-non-test=ecolitea2'], 'ecolitea2'),
+      parseScanArguments(['--confirm', '--confirm-non-test=gjx-luna'], 'gjx-luna'),
     ).toThrow(/developer database/)
   })
 

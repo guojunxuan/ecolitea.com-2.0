@@ -20,7 +20,7 @@ describe('Header conditional validation through the Payload Local API', () => {
   let payload: Payload
 
   beforeAll(async () => {
-    databaseName = `ecolitea2-header-blocks-${randomUUID()}`
+    databaseName = `gjx-luna-header-blocks-${randomUUID()}`
     const config = await buildConfig({
       collections: [
         ...(['pages', 'case-studies', 'blogs', 'blog-categories'] as const).map(relatedCollection),

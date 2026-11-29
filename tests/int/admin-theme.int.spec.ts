@@ -71,7 +71,7 @@ describe('Enhanced layout contract', () => {
     for (const { header, prop, value } of enhanced.declarations) {
       expect(value, `${header} { ${prop} }`).not.toMatch(/#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(|!\s*important/i)
     }
-    expect(enhancedCss).not.toMatch(/Ecolitea/i)
+    expect(enhancedCss).not.toMatch(/Ecolitea|GJX Luna/i)
   })
 
   it('changes presentation only: no hidden elements or generated content', () => {
@@ -195,7 +195,7 @@ describe('Admin theme token contract', () => {
       expect(prop).not.toMatch(/^--ramp-/)
       expect(installedTokens, prop).toContain(prop)
     }
-    expect(theme).not.toMatch(/!\s*important|Ecolitea|Payload Website Template|@payloadcms'/i)
+    expect(theme).not.toMatch(/!\s*important|Ecolitea|GJX Luna|Payload Website Template|@payloadcms'/i)
   })
 })
 

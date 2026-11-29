@@ -6,8 +6,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { Pages } from '@/collections/Pages'
 import { createIsolatedTestDatabaseURI } from '../helpers/isolatedDatabase'
 
-const name = `ecolitea2-test-phase3-slug-writes-${randomUUID().slice(0, 8)}`
-const url = createIsolatedTestDatabaseURI(name, 'mongodb://127.0.0.1:27017/ecolitea2-test')
+const name = `gjx-luna-test-phase3-slug-writes-${randomUUID().slice(0, 8)}`
+const url = createIsolatedTestDatabaseURI(name, 'mongodb://127.0.0.1:27017/gjx-luna-test')
 const slug = Pages.fields.find((field) => 'name' in field && field.name === 'slug') as SlugField
 
 describe('Page reserved slug write boundary (isolated MongoDB)', () => {

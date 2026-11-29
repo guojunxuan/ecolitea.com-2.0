@@ -24,7 +24,7 @@ afterEach(async () => {
 })
 
 const fixture = async () => {
-  const directory = await mkdtemp(path.join(tmpdir(), 'ecolitea-standalone-sync-'))
+  const directory = await mkdtemp(path.join(tmpdir(), 'gjx-luna-standalone-sync-'))
   temporaryDirectories.push(directory)
   const build = path.join(directory, '.next')
   const standalone = path.join(build, 'standalone')

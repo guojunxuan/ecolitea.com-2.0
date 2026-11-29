@@ -17,16 +17,16 @@ describe('Playwright database isolation', () => {
   })
 
   it('rejects databases without the dedicated -e2e suffix', () => {
-    expect(() => assertDedicatedE2EDatabaseURI('mongodb://127.0.0.1/ecolitea2')).toThrow(
+    expect(() => assertDedicatedE2EDatabaseURI('mongodb://127.0.0.1/gjx-luna')).toThrow(
       'ending in "-e2e"',
     )
   })
 
   it('creates and verifies a distinct database for each run', () => {
-    const first = createRunScopedE2EDatabaseURI('mongodb://127.0.0.1/ecolitea2-e2e', 'run-one')
-    const second = createRunScopedE2EDatabaseURI('mongodb://127.0.0.1/ecolitea2-e2e', 'run-two')
-    expect(first).toContain('/ecolitea2-run-one-e2e')
-    expect(second).toContain('/ecolitea2-run-two-e2e')
+    const first = createRunScopedE2EDatabaseURI('mongodb://127.0.0.1/gjx-luna-e2e', 'run-one')
+    const second = createRunScopedE2EDatabaseURI('mongodb://127.0.0.1/gjx-luna-e2e', 'run-two')
+    expect(first).toContain('/gjx-luna-run-one-e2e')
+    expect(second).toContain('/gjx-luna-run-two-e2e')
     expect(first).not.toBe(second)
     expect(() => assertRunScopedE2EDatabaseURI(first, 'run-one')).not.toThrow()
     expect(() => assertRunScopedE2EDatabaseURI(first, 'run-two')).toThrow(

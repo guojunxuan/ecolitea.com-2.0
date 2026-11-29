@@ -1,4 +1,4 @@
-name: CI Ecolitea
+name: CI GJX Luna
 
 on:
   workflow_dispatch:
@@ -27,7 +27,7 @@ jobs:
           --health-retries 5
 
     env:
-      DATABASE_URI: mongodb://127.0.0.1:27017/ecolitea-ci
+      DATABASE_URI: mongodb://127.0.0.1:27017/gjx-luna-ci
       PAYLOAD_SECRET: ci-only-payload-secret-that-is-at-least-32-characters
       NEXT_PUBLIC_SERVER_URL: http://localhost:3000
       CRON_SECRET: ci-only-cron-secret

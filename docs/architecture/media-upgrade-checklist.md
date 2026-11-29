@@ -23,12 +23,12 @@ Run the focused browser suite with local MongoDB available:
 DISABLE_R2_STORAGE=true corepack pnpm test:e2e tests/e2e/media-documents.e2e.spec.ts --project=chromium
 ```
 
-Playwright derives a unique `*-e2e` database from `E2E_DATABASE_URI` (default `mongodb://127.0.0.1:27017/ecolitea2-e2e`), prints the resolved target before seeding, binds the application URL to the test origin, builds the standalone application with `NODE_PATH` cleared and stores unique run-prefixed uploads locally. It never reuses a developer server. Set `DISABLE_R2_STORAGE=true`; do not supply production credentials or endpoints. The browser suite checks local originals and adapters, not live Cloudflare decoding.
+Playwright derives a unique `*-e2e` database from `E2E_DATABASE_URI` (default `mongodb://127.0.0.1:27017/gjx-luna-e2e`), prints the resolved target before seeding, binds the application URL to the test origin, builds the standalone application with `NODE_PATH` cleared and stores unique run-prefixed uploads locally. It never reuses a developer server. Set `DISABLE_R2_STORAGE=true`; do not supply production credentials or endpoints. The browser suite checks local originals and adapters, not live Cloudflare decoding.
 
 Run the integration files named above with the dedicated local base and regenerate artifacts:
 
 ```bash
-DATABASE_URI=mongodb://127.0.0.1:27017/ecolitea2-test DISABLE_R2_STORAGE=true corepack pnpm test:int tests/int/media-build-config.int.spec.ts tests/int/media-crop.int.spec.tsx tests/int/media-crop-upload.int.spec.ts tests/int/media-cloudflare.int.spec.ts tests/int/media-admin.int.spec.tsx tests/int/documents-admin.int.spec.tsx tests/int/media-download.int.spec.ts tests/int/documents-download.int.spec.ts tests/int/media-references.int.spec.ts tests/int/documents-references.int.spec.ts tests/int/media-folders.int.spec.ts tests/int/documents-folders.int.spec.ts tests/int/site-assets.int.spec.ts tests/int/resource-prefix-migration.int.spec.ts
+DATABASE_URI=mongodb://127.0.0.1:27017/gjx-luna-test DISABLE_R2_STORAGE=true corepack pnpm test:int tests/int/media-build-config.int.spec.ts tests/int/media-crop.int.spec.tsx tests/int/media-crop-upload.int.spec.ts tests/int/media-cloudflare.int.spec.ts tests/int/media-admin.int.spec.tsx tests/int/documents-admin.int.spec.tsx tests/int/media-download.int.spec.ts tests/int/documents-download.int.spec.ts tests/int/media-references.int.spec.ts tests/int/documents-references.int.spec.ts tests/int/media-folders.int.spec.ts tests/int/documents-folders.int.spec.ts tests/int/site-assets.int.spec.ts tests/int/resource-prefix-migration.int.spec.ts
 DISABLE_R2_STORAGE=true corepack pnpm generate:types
 DISABLE_R2_STORAGE=true corepack pnpm generate:importmap
 corepack pnpm exec tsc --noEmit --incremental false

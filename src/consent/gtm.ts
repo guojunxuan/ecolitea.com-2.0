@@ -45,11 +45,11 @@ export function updateConsent(state: ConsentFlags): void {
 }
 
 export function loadGtm(id: string): void {
-  if (!validGtmId(id) || document.querySelector('script[data-ecolitea-gtm]')) return
+  if (!validGtmId(id) || document.querySelector('script[data-gjx-luna-gtm]')) return
   ensureConsentDefaults()
   window.dataLayer!.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
   const script = document.createElement('script')
-  script.dataset.ecoliteaGtm = ''
+  script.dataset.gjxLunaGtm = ''
   script.async = true
   script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`
   script.onerror = () => console.warn('Google Tag Manager could not be loaded.')

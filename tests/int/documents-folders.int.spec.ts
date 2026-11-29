@@ -11,8 +11,8 @@ let url: string
 beforeAll(async () => {
   expect(process.env.DISABLE_R2_STORAGE).toBe('true')
   url = createIsolatedTestDatabaseURI(
-    `ecolitea2-test-documents-folders-${randomUUID().slice(0, 16)}`,
-    'mongodb://127.0.0.1:27017/ecolitea2-test',
+    `gjx-luna-test-documents-folders-${randomUUID().slice(0, 16)}`,
+    'mongodb://127.0.0.1:27017/gjx-luna-test',
   )
   console.info(`Documents folders target: ${url}; storage: disabled; DISABLE_R2_STORAGE=true`)
   payload = await getPayload({
