@@ -24,11 +24,11 @@ export function parseReportArguments(argv: string[]): Operation {
 export function assertLocalDatabaseURI(uri: string | undefined) {
   // Exact allowlist also excludes credentials, multi-host URIs and query options that
   // could redirect a nominally local URI to a replica-set member elsewhere.
-  if (process.env.NODE_ENV === 'production' || uri !== 'mongodb://127.0.0.1:27017/ecolitea2')
+  if (process.env.NODE_ENV === 'production' || uri !== 'mongodb://127.0.0.1:27017/gjx-luna')
     throw new Error(
-      'Set DATABASE_URI to the exact local MongoDB target at 127.0.0.1:27017/ecolitea2. Production and remote targets are forbidden.',
+      'Set DATABASE_URI to the exact local MongoDB target at 127.0.0.1:27017/gjx-luna. Production and remote targets are forbidden.',
     )
-  return { host: '127.0.0.1', port: 27017, databaseName: 'ecolitea2' }
+  return { host: '127.0.0.1', port: 27017, databaseName: 'gjx-luna' }
 }
 
 export async function buildProductDetailReport(

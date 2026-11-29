@@ -21,8 +21,8 @@ export function describeDatabaseTarget(uri: string): { database: string; label: 
 }
 
 export function parseScanArguments(argv: string[], database: string): { confirm: true } {
-  if (database === 'ecolitea2') {
-    throw new Error('Refusing to scan the developer database ecolitea2.')
+  if (database === 'gjx-luna') {
+    throw new Error('Refusing to scan the developer database gjx-luna.')
   }
   let confirm = false
   let confirmedDatabase: string | undefined

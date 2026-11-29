@@ -68,7 +68,7 @@ function fixture(main: Document[] = [], versions: Document[] = []) {
     db: {
       collections: { products: { collection: handles.products } },
       versions: { products: { collection: handles._products_versions } },
-      connection: { host: '127.0.0.1', port: 27017, db: { databaseName: 'ecolitea2-test' } },
+      connection: { host: '127.0.0.1', port: 27017, db: { databaseName: 'gjx-luna-test' } },
     },
     logger: { info: vi.fn() },
   }
@@ -521,7 +521,7 @@ describe('Product sections redesign runner', () => {
     const session = { id: 'session' }
     const report = await scan(f.payload.db as never, { session } as never)
     expect(report).toMatchObject({
-      target: { host: '127.0.0.1', port: 27017, databaseName: 'ecolitea2-test' },
+      target: { host: '127.0.0.1', port: 27017, databaseName: 'gjx-luna-test' },
       storage: 'not accessed',
       allowedToWrite: true,
       unknown: [],
@@ -585,8 +585,8 @@ describe('Product sections redesign runner', () => {
         ],
       })
       expect(f.payload.logger.info.mock.calls[0][0]).toMatchObject({
-        msg: expect.stringContaining('127.0.0.1:27017/ecolitea2-test'),
-        target: { host: '127.0.0.1', port: 27017, databaseName: 'ecolitea2-test' },
+        msg: expect.stringContaining('127.0.0.1:27017/gjx-luna-test'),
+        target: { host: '127.0.0.1', port: 27017, databaseName: 'gjx-luna-test' },
         storage: 'not accessed',
       })
       expect(f.payload.logger.info.mock.calls[0][0].msg).toContain('storage: not accessed')
@@ -825,7 +825,7 @@ describe('Product sections redesign runner', () => {
     expect(f.payload.logger.info).toHaveBeenCalledWith(
       expect.objectContaining({
         msg: expect.stringContaining('storage: not accessed'),
-        target: { host: '127.0.0.1', port: 27017, databaseName: 'ecolitea2-test' },
+        target: { host: '127.0.0.1', port: 27017, databaseName: 'gjx-luna-test' },
       }),
     )
     for (const handle of Object.values(f.handles)) {

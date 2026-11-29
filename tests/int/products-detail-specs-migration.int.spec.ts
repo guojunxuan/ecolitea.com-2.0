@@ -253,7 +253,7 @@ describe('migration preflight and execution', () => {
       connection: {
         host: '127.0.0.1',
         port: 27017,
-        db: { databaseName: 'ecolitea2' },
+        db: { databaseName: 'gjx-luna' },
         base: { mongo: { BSON: { EJSON: { stringify: JSON.stringify } } } },
       },
     } as unknown as MongooseAdapter
@@ -326,9 +326,9 @@ describe('migration preflight and execution', () => {
     expect(() => parseReportArguments(['--apply', '--direction=down'])).toThrow()
     expect(() => parseReportArguments(['--execute'])).toThrow()
     expect(() =>
-      assertLocalDatabaseURI('mongodb://127.0.0.1:27017/ecolitea2?replicaSet=elsewhere'),
+      assertLocalDatabaseURI('mongodb://127.0.0.1:27017/gjx-luna?replicaSet=elsewhere'),
     ).toThrow()
     vi.stubEnv('NODE_ENV', 'production')
-    expect(() => assertLocalDatabaseURI('mongodb://127.0.0.1:27017/ecolitea2')).toThrow()
+    expect(() => assertLocalDatabaseURI('mongodb://127.0.0.1:27017/gjx-luna')).toThrow()
   })
 })

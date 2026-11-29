@@ -1,4 +1,4 @@
-name: Release Ecolitea
+name: Release GJX Luna
 
 on:
   workflow_dispatch:
@@ -34,7 +34,7 @@ jobs:
 
     env:
       RELEASE_VERSION: ${{ inputs.version }}
-      DATABASE_URI: mongodb://127.0.0.1:27017/ecolitea-ci
+      DATABASE_URI: mongodb://127.0.0.1:27017/gjx-luna-ci
       PAYLOAD_SECRET: ci-only-payload-secret-that-is-at-least-32-characters
       NEXT_PUBLIC_SERVER_URL: http://localhost:3000
       CRON_SECRET: ci-only-cron-secret
@@ -130,7 +130,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a "$RELEASE_VERSION" -m "Ecolitea $RELEASE_VERSION"
+          git tag -a "$RELEASE_VERSION" -m "GJX Luna $RELEASE_VERSION"
           git push origin "$RELEASE_VERSION"
 
       - name: Read the release commit

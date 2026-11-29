@@ -12,7 +12,7 @@ import { createIsolatedTestDatabaseURI } from '../helpers/isolatedDatabase'
 describe('Site Assets database migration', () => {
   let payload: Payload
   let adapter: MongooseAdapter
-  const databaseName = `ecolitea2-test-site-assets-${randomUUID()}`
+  const databaseName = `gjx-luna-test-site-assets-${randomUUID()}`
   const databaseURI = createIsolatedTestDatabaseURI(databaseName)
   const cliConfigPath = path.resolve(process.cwd(), 'tests/helpers/siteAssetsMigration/payload.config.ts')
   const asset = { _id: 'asset-id', filename: 'logo.svg', url: 'https://media.example.invalid/logo.svg' }

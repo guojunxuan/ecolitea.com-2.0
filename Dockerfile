@@ -17,11 +17,11 @@ RUN pnpm exec payload build --webpack --experimental-build-mode compile \
 FROM node:24.22.3-alpine AS runner
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
-RUN addgroup -S ecolitea && adduser -S ecolitea -G ecolitea
-COPY --from=builder --chown=ecolitea:ecolitea /app/.next/standalone ./
-COPY --from=builder --chown=ecolitea:ecolitea /app/.next/static ./.next/static
-COPY --from=builder --chown=ecolitea:ecolitea /app/public ./public
-USER ecolitea
+RUN addgroup -S gjx-luna && adduser -S gjx-luna -G gjx-luna
+COPY --from=builder --chown=gjx-luna:gjx-luna /app/.next/standalone ./
+COPY --from=builder --chown=gjx-luna:gjx-luna /app/.next/static ./.next/static
+COPY --from=builder --chown=gjx-luna:gjx-luna /app/public ./public
+USER gjx-luna
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=5 CMD node -e "fetch('http://127.0.0.1:3000/admin').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node", "server.js"]

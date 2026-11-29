@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { isSmtpEmailAddress, parseServerEnv, parseSmtpEnv } from '@/utilities/env'
 
 const serverBase = {
-  DATABASE_URI: 'mongodb://127.0.0.1:27017/ecolitea2-test',
+  DATABASE_URI: 'mongodb://127.0.0.1:27017/gjx-luna-test',
   PAYLOAD_SECRET: 'email-env-test-secret',
   NEXT_PUBLIC_SERVER_URL: 'https://server.example.invalid',
   CRON_SECRET: 'email-env-test-cron',
@@ -50,7 +50,7 @@ describe('SMTP environment parsing', () => {
         SMTP_USER: ' mailer ',
         SMTP_PASSWORD: ' password with spaces ',
         SMTP_FROM_ADDRESS: ' sender@example.invalid ',
-        SMTP_FROM_NAME: ' Ecolitea ',
+        SMTP_FROM_NAME: ' Acme ',
       }),
     ).toEqual({
       host: 'smtp.example.invalid',
@@ -59,7 +59,7 @@ describe('SMTP environment parsing', () => {
       user: 'mailer',
       password: ' password with spaces ',
       fromAddress: 'sender@example.invalid',
-      fromName: 'Ecolitea',
+      fromName: 'Acme',
     })
   })
 

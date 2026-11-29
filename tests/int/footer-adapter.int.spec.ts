@@ -99,7 +99,7 @@ describe('adaptFooter', () => {
       footer as never,
       {
         id: 'site-settings',
-        siteName: 'Ecolitea',
+        siteName: 'Acme',
         logo: asset('primary'),
       } as never,
     )
@@ -156,7 +156,7 @@ describe('adaptFooter', () => {
           },
         ],
       } as never,
-      { id: 'site-settings', siteName: 'Ecolitea' } as never,
+      { id: 'site-settings', siteName: 'Acme' } as never,
     )
 
     expect(result.columns).toEqual([
@@ -179,7 +179,7 @@ describe('adaptFooter', () => {
       {
         id: 'site-settings',
         siteName: '  ',
-        legalCompanyName: '  Ecolitea Limited  ',
+        legalCompanyName: '  Acme Limited  ',
         logo: asset('primary'),
         siteDescription: '  Sustainable tea systems.  ',
         salesEmail: ' sales@example.com ',
@@ -200,7 +200,7 @@ describe('adaptFooter', () => {
     })
     expect(result.contact).not.toHaveProperty('businessHours')
     expect(result.contact).not.toHaveProperty('whatsapp')
-    expect(result.copyrightText).toBe('© Ecolitea Limited')
+    expect(result.copyrightText).toBe('© Acme Limited')
   })
 
   it('maps enabled newsletter content including hidden interface copy', () => {
@@ -208,7 +208,7 @@ describe('adaptFooter', () => {
       { id: 'footer', columns: [] } as never,
       {
         id: 'site-settings',
-        siteName: 'Ecolitea',
+        siteName: 'Acme',
         newsletter: {
           enabled: true,
           heading: '  Tea notes  ',
@@ -243,7 +243,7 @@ describe('adaptFooter', () => {
   ])('omits the newsletter for %s settings', (_label, newsletter) => {
     const result = adaptFooter(
       { id: 'footer', columns: [] } as never,
-      { id: 'site-settings', siteName: 'Ecolitea', newsletter } as never,
+      { id: 'site-settings', siteName: 'Acme', newsletter } as never,
     )
 
     expect(result.newsletter).toBeNull()
@@ -254,7 +254,7 @@ describe('adaptFooter', () => {
       { id: 'footer' } as never,
       {
         id: 'site-settings',
-        siteName: 'Ecolitea',
+        siteName: 'Acme',
         logo: 'unresolved-logo-id',
         socialLinks: [
           {
@@ -266,13 +266,13 @@ describe('adaptFooter', () => {
               createdAt: '2026-09-01T00:00:00.000Z',
               updatedAt: '2026-09-01T00:00:00.000Z',
             },
-            url: ' https://www.linkedin.com/company/ecolitea ',
+            url: ' https://www.linkedin.com/company/example ',
           },
           { id: 'unresolved', platform: 'platform-id', url: 'https://example.com' },
         ],
         privacyPolicyPage: page('privacy', 'Privacy'),
         termsPage: page('terms', 'Terms'),
-        copyrightText: '  © 2026 Ecolitea. All rights reserved.  ',
+        copyrightText: '  © 2026 Acme. All rights reserved.  ',
       } as never,
     )
 
@@ -280,7 +280,7 @@ describe('adaptFooter', () => {
       {
         id: 'linkedin-row',
         platform: 'LinkedIn',
-        url: 'https://www.linkedin.com/company/ecolitea',
+        url: 'https://www.linkedin.com/company/example',
         icon: {
           alt: 'linkedin alt',
           height: 30,
@@ -299,7 +299,7 @@ describe('adaptFooter', () => {
       { href: '/terms', label: 'Terms', newTab: false, type: 'reference' },
     ])
     expect(result.logo).toBeNull()
-    expect(result.copyrightText).toBe('© 2026 Ecolitea. All rights reserved.')
+    expect(result.copyrightText).toBe('© 2026 Acme. All rights reserved.')
   })
 })
 

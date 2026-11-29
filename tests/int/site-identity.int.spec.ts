@@ -39,7 +39,7 @@ describe('Site identity', () => {
       const path = `${name.parentPath}/${name.name}`.replace(/^src\//, '')
       if (path === 'payload-types.ts' || path.startsWith('migrations/')) continue
       const source = readFileSync(`src/${path}`, 'utf8')
-      expect(source, path).not.toMatch(/Ecolitea|Payload Website Template|@payloadcms['"]/)
+      expect(source, path).not.toMatch(/Acme|Payload Website Template|@payloadcms['"]/)
     }
   })
 })

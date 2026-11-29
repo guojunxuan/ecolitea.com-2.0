@@ -23,7 +23,7 @@ describe('integration access through real Payload operations', () => {
   let admin: User
   let editor: User
   let otherEditor: User
-  const cacheKey = `ecolitea2-integrations-int-${randomUUID()}`
+  const cacheKey = `gjx-luna-integrations-int-${randomUUID()}`
   const request = async (user?: User) =>
     createPayloadRequest({ user, context: { disableRevalidate: true }, payload })
   beforeAll(async () => {

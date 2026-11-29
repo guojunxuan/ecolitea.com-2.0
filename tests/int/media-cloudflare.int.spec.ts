@@ -12,7 +12,7 @@ import type {
   VideoPresentation,
 } from '@/components/Media/types'
 
-const original = 'https://media-dev.ecolitea.com/photos/card image.jpg?version=7'
+const original = 'https://media-dev.example.com/photos/card image.jpg?version=7'
 
 describe('Media presentation configuration', () => {
   it('declares provider-neutral named presets', () => {
@@ -48,19 +48,19 @@ describe('Cloudflare image delivery adapter', () => {
         presentation: MEDIA_PRESENTATION.card.image,
       }),
     ).toBe(
-      'https://media-dev.ecolitea.com/cdn-cgi/image/width=640,height=480,fit=cover,quality=85,format=auto/photos/card%20image.jpg?version=7',
+      'https://media-dev.example.com/cdn-cgi/image/width=640,height=480,fit=cover,quality=85,format=auto/photos/card%20image.jpg?version=7',
     )
   })
 
   it('does not double-encode escaped path segments and preserves the query', () => {
     expect(
       buildCloudflareImageURL({
-        source: 'https://media-dev.ecolitea.com/a%20b/already%2520encoded.jpg?v=a%20b',
+        source: 'https://media-dev.example.com/a%20b/already%2520encoded.jpg?v=a%20b',
         width: 320,
         presentation: MEDIA_PRESENTATION.body.image,
       }),
     ).toBe(
-      'https://media-dev.ecolitea.com/cdn-cgi/image/width=320,fit=scale-down,quality=85,format=auto/a%20b/already%2520encoded.jpg?v=a%20b',
+      'https://media-dev.example.com/cdn-cgi/image/width=320,fit=scale-down,quality=85,format=auto/a%20b/already%2520encoded.jpg?v=a%20b',
     )
   })
 
@@ -81,10 +81,10 @@ describe('Cloudflare image delivery adapter', () => {
 
   it.each([
     ['relative source', '/photos/image.jpg', 640, {}],
-    ['non-http source', 'ftp://media-dev.ecolitea.com/image.jpg', 640, {}],
+    ['non-http source', 'ftp://media-dev.gjx-luna.com/image.jpg', 640, {}],
     [
       'already transformed source',
-      'https://media-dev.ecolitea.com/cdn-cgi/image/width=20/image.jpg',
+      'https://media-dev.example.com/cdn-cgi/image/width=20/image.jpg',
       640,
       {},
     ],
@@ -108,11 +108,11 @@ describe('Cloudflare video delivery adapter', () => {
     (presentation) => {
       expect(
         buildCloudflareVideoURL({
-          source: 'https://media-dev.ecolitea.com/videos/clip.mp4',
+          source: 'https://media-dev.example.com/videos/clip.mp4',
           presentation,
         }),
       ).toBe(
-        'https://media-dev.ecolitea.com/cdn-cgi/media/mode=video/https://media-dev.ecolitea.com/videos/clip.mp4',
+        'https://media-dev.example.com/cdn-cgi/media/mode=video/https://media-dev.example.com/videos/clip.mp4',
       )
     },
   )
@@ -124,7 +124,7 @@ describe('Cloudflare video delivery adapter', () => {
         presentation: { width: 1280, height: 720, fit: 'cover' },
       }),
     ).toBe(
-      'https://media-dev.ecolitea.com/cdn-cgi/media/mode=video,width=1280,height=720,fit=cover/https://media-dev.ecolitea.com/photos/card%20image.jpg?version=7',
+      'https://media-dev.example.com/cdn-cgi/media/mode=video,width=1280,height=720,fit=cover/https://media-dev.example.com/photos/card%20image.jpg?version=7',
     )
   })
 
@@ -142,7 +142,7 @@ describe('Cloudflare video delivery adapter', () => {
     ['non-http source', 'data:video/mp4;base64,AAAA', { width: 640 }],
     [
       'already transformed source',
-      'https://media-dev.ecolitea.com/cdn-cgi/media/width=640/video.mp4',
+      'https://media-dev.example.com/cdn-cgi/media/width=640/video.mp4',
       { width: 640 },
     ],
     ['invalid width', original, { width: Number.NaN }],
@@ -183,7 +183,7 @@ describe('Cloudflare video frame adapter', () => {
         presentation: { width: 1280, height: 720, fit: 'cover' },
       }),
     ).toBe(
-      'https://media-dev.ecolitea.com/cdn-cgi/media/mode=frame,time=1s,width=1280,height=720,fit=cover/https://media-dev.ecolitea.com/photos/card%20image.jpg?version=7',
+      'https://media-dev.example.com/cdn-cgi/media/mode=frame,time=1s,width=1280,height=720,fit=cover/https://media-dev.example.com/photos/card%20image.jpg?version=7',
     )
     expect(
       buildCloudflareVideoPosterURL({ source: original, presentation: { width: 1, height: 5000 } }),

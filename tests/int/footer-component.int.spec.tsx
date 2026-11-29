@@ -28,9 +28,9 @@ const siteSettings: SiteSettings = {
   translationMonthlyCharLimit: 450000,
   address: 'Shanghai, China',
   id: 'site-settings',
-  legalCompanyName: 'Ecolitea Limited',
+  legalCompanyName: 'Acme Limited',
   logo: 'unexpanded-logo-id',
-  siteName: 'Ecolitea',
+  siteName: 'Acme',
   siteDescription: 'Sustainable tea systems.',
   newsletter: {
     enabled: true,
@@ -45,9 +45,9 @@ const siteSettings: SiteSettings = {
 }
 const footerData: FooterData = {
   logo: {
-    alt: 'Ecolitea',
+    alt: 'Acme',
     height: 30,
-    src: '/ecolitea.svg',
+    src: '/gjx-luna.svg',
     width: 120,
   },
   siteDescription: 'Sustainable tea systems.',
@@ -89,7 +89,7 @@ const footerData: FooterData = {
         width: 24,
       },
       platform: 'LinkedIn',
-      url: 'https://linkedin.com/company/ecolitea',
+      url: 'https://linkedin.com/company/example',
     },
   ],
   contact: {
@@ -107,7 +107,7 @@ const footerData: FooterData = {
     { href: '/privacy', label: 'Privacy Policy', newTab: false, type: 'reference' },
     { href: '/terms', label: 'Terms', newTab: false, type: 'reference' },
   ],
-  copyrightText: '© 2026 Ecolitea. All rights reserved.',
+  copyrightText: '© 2026 Acme. All rights reserved.',
 }
 
 afterEach(() => {
@@ -162,8 +162,8 @@ describe('Footer server boundary', () => {
     const { container } = render(<ConsentProvider gtmDisabled>{await Footer()}</ConsentProvider>)
 
     expect(screen.getByRole('contentinfo')).toBeTruthy()
-    expect(screen.getByRole('img', { name: 'Ecolitea' })).toBeTruthy()
-    expect(screen.queryByRole('heading', { name: 'Ecolitea' })).toBeNull()
+    expect(screen.getByRole('img', { name: 'Acme' })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Acme' })).toBeNull()
     expect(screen.getByText('Sustainable tea systems.')).toBeTruthy()
     expect(screen.getByRole('navigation', { name: 'Footer' })).toBeTruthy()
     expect(screen.getByText('Shanghai, China')).toBeTruthy()
@@ -174,7 +174,7 @@ describe('Footer server boundary', () => {
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toBeTruthy()
     expect(screen.queryByText('LinkedIn')).toBeNull()
     expect(screen.getByRole('link', { name: 'Privacy Policy' })).toBeTruthy()
-    expect(screen.getByText('© 2026 Ecolitea. All rights reserved.')).toBeTruthy()
+    expect(screen.getByText('© 2026 Acme. All rights reserved.')).toBeTruthy()
     expect(screen.getByText('Tea notes')).toBeTruthy()
     expect(screen.getByText('Product launches and practical insights.')).toBeTruthy()
     expect(screen.getByPlaceholderText('Work email').hasAttribute('disabled')).toBe(true)

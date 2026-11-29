@@ -45,7 +45,7 @@ export function inspectBackfillTarget(databaseURI: string, confirmNonTest?: stri
   if (!['mongodb:', 'mongodb+srv:'].includes(target.protocol) || !target.pathname.slice(1))
     throw new Error('DATABASE_URI must name a MongoDB database.')
   const name = decodeURIComponent(target.pathname.slice(1))
-  if (name === 'ecolitea2') throw new Error('Refusing the developer database ecolitea2.')
+  if (name === 'gjx-luna') throw new Error('Refusing the developer database gjx-luna.')
   const test = /(?:^|[-_])(?:test|int|e2e|ci)(?:$|[-_])/.test(name)
   if (!test && confirmNonTest !== name)
     throw new Error(

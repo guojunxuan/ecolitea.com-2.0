@@ -8,7 +8,7 @@ const databaseURI = process.env.DATABASE_URI
 if (!databaseURI) throw new Error('Site Assets CLI tests require an isolated database URI.')
 
 const databaseName = new URL(databaseURI).pathname.slice(1)
-if (!/^ecolitea2-test-site-assets-[a-f0-9-]+$/.test(databaseName)) {
+if (!/^gjx-luna-test-site-assets-[a-f0-9-]+$/.test(databaseName)) {
   throw new Error('Site Assets CLI tests require their dedicated random database.')
 }
 

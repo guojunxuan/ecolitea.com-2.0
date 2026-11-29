@@ -295,12 +295,12 @@ describe('Documents protection through the real Payload API', () => {
   let cacheKey: string
   let databaseURI: string
   beforeAll(async () => {
-    const databaseName = `ecolitea2-test-documents-references-${randomUUID().slice(0, 16)}`
+    const databaseName = `gjx-luna-test-documents-references-${randomUUID().slice(0, 16)}`
     cacheKey = databaseName
     expect(process.env.DISABLE_R2_STORAGE).toBe('true')
     const url = createIsolatedTestDatabaseURI(
       databaseName,
-      'mongodb://127.0.0.1:27017/ecolitea2-test',
+      'mongodb://127.0.0.1:27017/gjx-luna-test',
     )
     databaseURI = url
     console.info(

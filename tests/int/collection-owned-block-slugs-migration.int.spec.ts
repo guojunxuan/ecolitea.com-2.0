@@ -107,7 +107,7 @@ function fixture() {
   ]
   const globals = { collection: handle('custom-globals') }
   const database = {
-    databaseName: 'ecolitea2-test',
+    databaseName: 'gjx-luna-test',
     listCollections: vi.fn((_filter?: unknown, _options?: unknown) => ({
       toArray: async () => [],
     })),
@@ -291,17 +291,17 @@ describe('read-only report arguments and local environment guard', () => {
     expect(() => parseReportArguments(['--direction=down', '--direction=down'])).toThrow()
   })
   it('requires the exact explicit local development database without credentials or options', () => {
-    expect(assertLocalDatabaseURI('mongodb://127.0.0.1:27017/ecolitea2')).toEqual({
+    expect(assertLocalDatabaseURI('mongodb://127.0.0.1:27017/gjx-luna')).toEqual({
       host: '127.0.0.1',
       port: 27017,
-      databaseName: 'ecolitea2',
+      databaseName: 'gjx-luna',
     })
     for (const uri of [
       undefined,
-      'mongodb://remote/ecolitea2',
+      'mongodb://remote/gjx-luna',
       'mongodb://127.0.0.1:27017/production',
-      'mongodb://user:secret@127.0.0.1:27017/ecolitea2',
-      'mongodb://127.0.0.1:27017/ecolitea2?replicaSet=x',
+      'mongodb://user:secret@127.0.0.1:27017/gjx-luna',
+      'mongodb://127.0.0.1:27017/gjx-luna?replicaSet=x',
     ])
       expect(() => assertLocalDatabaseURI(uri)).toThrow()
   })

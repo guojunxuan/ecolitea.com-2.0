@@ -298,7 +298,7 @@ async function migrate(args: MigrateUpArgs | MigrateDownArgs, direction: Directi
       'Product option image migration aborted before writes: resolve reported blocking data first',
     )
   if (
-    report.target.databaseName === 'ecolitea2' &&
+    report.target.databaseName === 'gjx-luna' &&
     process.env.PRODUCT_OPTION_IMAGE_APPROVED_FINGERPRINT !== report.fingerprint
   )
     throw new Error(

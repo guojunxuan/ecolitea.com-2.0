@@ -14,8 +14,8 @@ import { Media } from '@/collections/Media'
 let payload: Payload
 let uploadDirectory: string
 const databaseURL = createIsolatedTestDatabaseURI(
-  `ecolitea2-test-task4-crop-${randomUUID()}`,
-  'mongodb://127.0.0.1:27017/ecolitea2-test',
+  `gjx-luna-test-task4-crop-${randomUUID()}`,
+  'mongodb://127.0.0.1:27017/gjx-luna-test',
 )
 let original: Buffer
 let id: string | undefined
@@ -26,7 +26,7 @@ beforeAll(async () => {
   console.info(
     `Task4 integration target: database=${databaseURL}; storage=temporary local directory; R2 disabled`,
   )
-  uploadDirectory = await mkdtemp(path.join(tmpdir(), 'ecolitea-task4-crop-'))
+  uploadDirectory = await mkdtemp(path.join(tmpdir(), 'gjx-luna-task4-crop-'))
   const upload = typeof Media.upload === 'object' ? Media.upload : {}
   // Exercise the real Media hooks and Payload file pipeline with no unrelated
   // relationship/references fixtures or application plugins.

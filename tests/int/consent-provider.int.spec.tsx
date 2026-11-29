@@ -25,7 +25,7 @@ const mount = (gtmDisabled = false) =>
 beforeEach(() => {
   for (const cookie of document.cookie.split(';'))
     document.cookie = `${cookie.split('=')[0].trim()}=; Path=/; Max-Age=0`
-  document.querySelectorAll('script[data-ecolitea-gtm]').forEach((script) => script.remove())
+  document.querySelectorAll('script[data-gjx-luna-gtm]').forEach((script) => script.remove())
   delete window.dataLayer
   delete window.gtag
   Object.defineProperty(navigator, 'globalPrivacyControl', { configurable: true, value: false })
@@ -42,13 +42,13 @@ describe('ConsentProvider', () => {
     fireEvent.click(screen.getByText('Dismiss'))
     expect(screen.queryByRole('region')).toBeNull()
     expect(document.cookie).not.toContain('ec_consent=')
-    expect(document.querySelector('script[data-ecolitea-gtm]')).toBeNull()
+    expect(document.querySelector('script[data-gjx-luna-gtm]')).toBeNull()
   })
   it.each([true, false])('restores a valid decision with analytics=%s', (analytics) => {
     document.cookie = `ec_consent=${serializeConsent({ analytics, marketing: false, decidedAt: new Date().toISOString() })}; Path=/`
     mount()
     expect(screen.queryByRole('region')).toBeNull()
-    expect(!!document.querySelector('script[data-ecolitea-gtm]')).toBe(analytics)
+    expect(!!document.querySelector('script[data-gjx-luna-gtm]')).toBe(analytics)
   })
   it('accepts all with GPC marketing forced off and persists the effective state', () => {
     Object.defineProperty(navigator, 'globalPrivacyControl', { configurable: true, value: true })
@@ -61,7 +61,7 @@ describe('ConsentProvider', () => {
   it('persists rejection and never loads while disabled', () => {
     mount(true)
     fireEvent.click(screen.getByText('Accept'))
-    expect(document.querySelector('script[data-ecolitea-gtm]')).toBeNull()
+    expect(document.querySelector('script[data-gjx-luna-gtm]')).toBeNull()
     fireEvent.click(screen.getByText('Reject'))
     expect(decodeURIComponent(document.cookie)).toContain('"analytics":false,"marketing":false')
   })

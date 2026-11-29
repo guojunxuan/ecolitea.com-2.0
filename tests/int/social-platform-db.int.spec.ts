@@ -40,7 +40,7 @@ describe('Social Platform database contracts', () => {
 
   beforeAll(async () => {
     uploadDirectory = await mkdtemp(path.join(tmpdir(), 'social-platform-assets-'))
-    const databaseName = `ecolitea2-social-platform-${randomUUID()}`
+    const databaseName = `gjx-luna-social-platform-${randomUUID()}`
     const databaseURI = createIsolatedTestDatabaseURI(databaseName)
     console.info(`Social platform test target: ${databaseURI}; storage: local ${uploadDirectory}`)
     const config = await buildConfig({

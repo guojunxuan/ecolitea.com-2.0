@@ -24,7 +24,7 @@ priority: medium-low
 
 ### 低优先级（4 项，20 小时）
 5. **无限滚动** - 4 小时
-6. **快速筛选面板** - Dropped 2026-10-07 — see docs/superpowers/plans/2026-10-07-blog-listing-simplification.md
+6. **快速筛选面板** - Dropped 2026-10-07
 7. **虚拟滚动** - 8 小时（未完成）
 8. **键盘方向导航** - 2 小时（未完成）
 
@@ -424,8 +424,6 @@ git commit -m "merge: resolve conflicts with base branch"
 ## 资源和参考
 
 ### 相关文档
-- [Blogs Collection 设计文档](docs/superpowers/specs/2026-10-02-blogs-collection.md)
-- [优化分析文档](docs/superpowers/review/2026-10-04-blogs-frontend-optimization-analysis.md)
 - [项目约定](.claude/AGENTS.md)
 
 ### 设计 Token 参考

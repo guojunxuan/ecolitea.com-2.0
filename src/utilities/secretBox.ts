@@ -2,7 +2,7 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto'
 
 const deriveKey = (secret: string) =>
-  createHash('sha256').update('ecolitea:integrations:v1\0').update(secret).digest()
+  createHash('sha256').update('gjx-luna:integrations:v1\0').update(secret).digest()
 
 export function sealSecret(value: string, secret: string): string {
   const iv = randomBytes(12)

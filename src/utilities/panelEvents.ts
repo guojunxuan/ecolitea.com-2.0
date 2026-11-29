@@ -1,5 +1,5 @@
 // Coordinate independently mounted Header and Cookie panels without coupling their state.
-const PANEL_OPEN_EVENT = 'ecolitea:panel-open'
+const PANEL_OPEN_EVENT = 'gjx-luna:panel-open'
 export const announcePanelOpen = (owner: string): void => {
   window.dispatchEvent(new CustomEvent(PANEL_OPEN_EVENT, { detail: owner }))
 }

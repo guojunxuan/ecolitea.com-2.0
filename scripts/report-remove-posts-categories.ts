@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url'
 import type { MongooseAdapter } from '@payloadcms/db-mongodb'
 import { scanRemovePostsCategories } from '../src/migrations/20261120_remove_posts_categories'
 
-const localDatabaseURI = 'mongodb://127.0.0.1:27017/ecolitea2'
+const localDatabaseURI = 'mongodb://127.0.0.1:27017/gjx-luna'
 
 async function main() {
   const uri = process.env.DATABASE_URI

@@ -12,7 +12,7 @@ describe('email integration translation exclusions', () => {
     smtpSecurity: 'starttls',
     smtpUser: 'sender@example.invalid',
     smtpFromAddress: 'sender@example.invalid',
-    smtpFromName: 'Ecolitea',
+    smtpFromName: 'Acme',
     smtpPasswordEncrypted: 'encrypted-test-secret',
     smtpPasswordLast4: 'last',
     smtpPasswordInput: 'write-only-test-secret',

@@ -13,7 +13,7 @@ describe('integration secrets and normalized settings', () => {
     const { mongooseAdapter } = await import('@payloadcms/db-mongodb')
     const config = await buildConfig({
       secret,
-      db: mongooseAdapter({ url: 'mongodb://127.0.0.1:27017/ecolitea2-test' }),
+      db: mongooseAdapter({ url: 'mongodb://127.0.0.1:27017/gjx-luna-test' }),
       collections: [],
       globals: [{ slug: 'site-settings', fields: integrationFields }],
     })

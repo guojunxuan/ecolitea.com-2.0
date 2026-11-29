@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const { getCachedSettings } = vi.hoisted(() => ({ getCachedSettings: vi.fn() }))
 vi.mock('@/utilities/getGlobals', () => ({ getCachedSettings }))
-vi.mock('@/utilities/getURL', () => ({ getServerSideURL: () => 'https://ecolitea.example' }))
+vi.mock('@/utilities/getURL', () => ({ getServerSideURL: () => 'https://gjx-luna.example' }))
 
 import { getBlogListingSEO } from '@/utilities/blogs/getBlogListingSEO'
 
@@ -37,7 +37,7 @@ describe('getBlogListingSEO', () => {
     })
     expect(await getBlogListingSEO()).toEqual({
       description: 'Stories about tea',
-      imageURL: 'https://ecolitea.example/api/media/file/blog-og.png',
+      imageURL: 'https://gjx-luna.example/api/media/file/blog-og.png',
     })
   })
 

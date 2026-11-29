@@ -467,7 +467,7 @@ async function expectNoProductionDomainRequests(page: Page) {
     .poll(() => (page as Page & { e2eRequests?: string[] }).e2eRequests ?? [])
     .not.toEqual(
       expect.arrayContaining([
-        expect.stringMatching(/https?:\/\/(?:[a-z0-9-]+\.)*ecolitea\.com(?::|\/|$)/i),
+        expect.stringMatching(/https?:\/\/(?:[a-z0-9-]+\.)*gjx-luna\.com(?::|\/|$)/i),
       ]),
     )
 }

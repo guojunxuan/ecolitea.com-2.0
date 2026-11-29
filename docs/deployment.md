@@ -1,19 +1,21 @@
 # Production deployment
 
-Copy `.env.example` to `.env` and configure the values in the [environment table](#environment-variables). Set `ECOLITEA_IMAGE` to the full image repository when overriding the Compose default, and select a release with `IMAGE_TAG`. Create an R2 bucket, S3 API token, and public custom domain; configure CORS for the site origin and media GET/HEAD.
+Copy `.env.example` to `.env` and configure the values in the [environment table](#environment-variables). Set `GJX_LUNA_IMAGE` to the full image repository when overriding the Compose default, and select a release with `IMAGE_TAG`. Create an R2 bucket, S3 API token, and public custom domain; configure CORS for the site origin and media GET/HEAD.
+
+> Upgrading from a pre-rename deployment: rename `ECOLITEA_IMAGE` to `GJX_LUNA_IMAGE` in the Compose `.env`, point it at `ghcr.io/guojunxuan/gjx-luna`, and note that the application service is now `gjx-luna`. Integration credentials saved in the Admin must be re-entered because their encryption key derivation changed.
 
 Start the stack:
 
 ```sh
-docker compose up -d mongodb ecolitea
+docker compose up -d mongodb gjx-luna
 docker compose ps
 ```
 
 Upgrade or rollback by changing `IMAGE_TAG`, then:
 
 ```sh
-docker compose pull ecolitea
-docker compose up -d --no-deps ecolitea
+docker compose pull gjx-luna
+docker compose up -d --no-deps gjx-luna
 ```
 
 Application releases never remove `mongodb_data` or recreate MongoDB. Back up with `mongodump --uri "$MONGODB_URI" --archive > backup.archive`; restore separately with `mongorestore --uri "$MONGODB_URI" --archive=backup.archive`.
@@ -58,7 +60,7 @@ the server for each product-detail request and passed to the client form. See
 | `MONGODB_URI` | Deployment-only | Yes for Compose | Compose `.env`; use the `mongodb` service hostname and appropriate credentials | Recreate application container |
 | `MONGO_INITDB_ROOT_USERNAME` | Deployment-only | Yes for a new Compose database | Compose `.env` | Initializes a new MongoDB volume only; existing users need a separate credential change |
 | `MONGO_INITDB_ROOT_PASSWORD` | Deployment-only | Yes for a new Compose database | Compose `.env` | Initializes a new MongoDB volume only; existing users need a separate credential change |
-| `ECOLITEA_IMAGE` | Deployment-only | No; defaults to `ghcr.io/ecolitea/ecolitea` | Compose `.env` | Pull and recreate application container |
+| `GJX_LUNA_IMAGE` | Deployment-only | No; defaults to `ghcr.io/guojunxuan/gjx-luna` | Compose `.env` | Pull and recreate application container |
 | `IMAGE_TAG` | Deployment-only | No; defaults to `latest` | Compose `.env` | Pull and recreate application container |
 | `DISABLE_R2_STORAGE` | Development & test | Set `true` for tests outside storage integration | Local/test process environment | Restart test process; R2 placeholders remain required by parser |
 | `NEXT_DEV_ALLOWED_ORIGINS` | Development & test | No | Local `.env`; comma-separated hostnames | Restart dev server |
@@ -161,7 +163,7 @@ SMTP_SECURE=none
 SMTP_USER=
 SMTP_PASSWORD=
 SMTP_FROM_ADDRESS=noreply@localhost
-SMTP_FROM_NAME=Ecolitea local
+SMTP_FROM_NAME=GJX Luna local
 ```
 
 Restart the local application, send an Admin test email, and inspect it at
@@ -173,7 +175,7 @@ locally. Automated tests use injected transports and never connect to SMTP servi
 
 If a broken Admin SMTP connection or undecryptable password prevents receiving password resets,
 set a complete working `SMTP_*` environment group, including a non-empty `SMTP_HOST` and sender
-address. Restart the local application, or run `docker compose up -d --no-deps ecolitea` to
+address. Restart the local application, or run `docker compose up -d --no-deps gjx-luna` to
 recreate the application with the changed Compose values. Request a new password-reset email,
 then sign in and repair the saved settings, re-entering the SMTP password after `PAYLOAD_SECRET`
 rotation. Clear `SMTP_HOST` and restart/recreate again when returning control to Site Settings.
@@ -476,7 +478,7 @@ corepack pnpm exec tsx scripts/translation-backfill.ts --locale=<locale> --confi
 
 Both commands print the target database host/name, locale, storage mode and execution mode before
 initializing Payload. Non-test databases additionally require
-`--confirm-non-test=<database-name>`; review the printed target before supplying it. The developer database named `ecolitea2` is refused. During
+`--confirm-non-test=<database-name>`; review the printed target before supplying it. The developer database named `gjx-luna` is refused. During
 development and automated checks use only isolated local test databases, `DISABLE_R2_STORAGE=true`
 and an injected stub provider; never enqueue against production or call Google from tests.
 

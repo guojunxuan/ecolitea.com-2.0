@@ -9,7 +9,7 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   reporter: 'list',
-  outputDir: '/tmp/ecolitea-blog-detail-playwright',
+  outputDir: '/tmp/gjx-luna-blog-detail-playwright',
   use: {
     baseURL: 'http://localhost:3001',
     ...devices['Desktop Chrome'],

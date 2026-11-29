@@ -1,6 +1,6 @@
 # 快速筛选面板实施方案
 
-Dropped 2026-10-07 — see docs/superpowers/plans/2026-10-07-blog-listing-simplification.md
+Dropped 2026-10-07
 
 ## 目标
 在博客列表页添加侧边筛选面板，支持多维度快速筛选博客内容。

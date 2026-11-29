@@ -1,6 +1,6 @@
 services:
-  ecolitea:
-    image: ${ECOLITEA_IMAGE:-ghcr.io/ecolitea/ecolitea}:${IMAGE_TAG:-latest}
+  gjx-luna:
+    image: ${GJX_LUNA_IMAGE:-ghcr.io/guojunxuan/gjx-luna}:${IMAGE_TAG:-latest}
     ports: ['127.0.0.1:3000:3000']
     environment:
       DATABASE_URI: ${MONGODB_URI}
