@@ -46,15 +46,26 @@ GitHub Actions -> GHCR image -> Docker Compose
 
 ## Quick start
 
-Requirements: Node.js matching `package.json`, Corepack (pnpm 9.15.4), and a running MongoDB.
+Requirements: Node.js `^24.22.3` or `>=26.13.1` (see `engines` in `package.json`), Corepack
+(pnpm 9.15.4), and a running MongoDB.
 
 ```bash
+git clone https://github.com/guojunxuan/gjx-luna.git
+cd gjx-luna
 corepack enable
 corepack pnpm install --frozen-lockfile
 corepack pnpm generate:importmap
-cp .env.example .env   # then fill in the placeholders
+cp .env.example .env   # then edit .env as described below
 DATABASE_URI=mongodb://127.0.0.1:27017/gjx-luna corepack pnpm dev
 ```
+
+For a local try-out, edit `.env` before starting:
+
+- Set `PAYLOAD_SECRET` to a random value, for example the output of `openssl rand -hex 32`. Keep it
+  stable: it signs sessions and encrypts integration credentials.
+- Set `DISABLE_R2_STORAGE=true` to store uploads locally. The `R2_*` variables must still be
+  non-empty, but the placeholders are fine while R2 is disabled; real R2 credentials are only
+  needed for deployments that use object storage.
 
 - Website: <http://localhost:3000>
 - Admin: <http://localhost:3000/admin> — create the first user, then set up your brand in
