@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GJX Luna — One system. Any brand.</title>
+  <meta name="description" content="GJX Luna is a self-hosted, brand-neutral website and content-management system for companies that present products, publish content, and collect enquiries.">
+  <meta property="og:title" content="GJX Luna">
+  <meta property="og:description" content="One self-hosted system for your website, product catalogue, blog, and enquiries — any brand, no forks.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0e0b13">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%22.35%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23251c32%22/%3E%3Cstop offset=%221%22 stop-color=%22%23120f17%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2231%22 height=%2231%22 rx=%229%22 fill=%22url%28%23g%29%22 stroke=%22%23ffffff%22 stroke-opacity=%22.16%22/%3E%3Cg transform=%22translate%285.6 5.6%29 scale%28.85%29%22%3E%3Cpath d=%22M13.2 14.3997C13.2 15.4597 12.74 16.4197 12 17.0797C11.36 17.6597 10.52 17.9997 9.59998 17.9997C7.60998 17.9997 6 16.3897 6 14.3997C6 12.7397 7.13002 11.3397 8.65002 10.9297C9.06002 11.9697 9.94999 12.7797 11.05 13.0797C11.35 13.1597 11.67 13.2097 12 13.2097C12.33 13.2097 12.65 13.1697 12.95 13.0797C13.11 13.4797 13.2 13.9297 13.2 14.3997Z%22 stroke=%22%23404fd6%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M15.5999 9.6C15.5999 10.07 15.5099 10.52 15.3499 10.93C14.9399 11.97 14.0499 12.78 12.9499 13.08C12.6499 13.16 12.3299 13.21 11.9999 13.21C11.6699 13.21 11.3499 13.17 11.0499 13.08C9.94987 12.78 9.0599 11.98 8.6499 10.93C8.4899 10.52 8.3999 10.07 8.3999 9.6C8.3999 7.61 10.0099 6 11.9999 6C13.9899 6 15.5999 7.61 15.5999 9.6Z%22 stroke=%22%23404fd6%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M18 14.3999C18 16.3899 16.39 17.9999 14.4 17.9999C13.48 17.9999 12.64 17.6499 12 17.0799C12.74 16.4299 13.2 15.4699 13.2 14.3999C13.2 13.9299 13.11 13.4799 12.95 13.0699C14.05 12.7699 14.94 11.9699 15.35 10.9199C16.87 11.3399 18 12.7399 18 14.3999Z%22 stroke=%22%23404fd6%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M2 13.2V15C2 20 4 22 9 22H15C20 22 22 20 22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9%22 stroke=%22%23404fd6%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0b13; --text: #fafafa; --muted: #aeabb8; --dim: #9d98ab;
+      --panel: #120f17; --panel-2: #1b1722; --line: #2f293a; --line-2: #494055;
+      --accent: #b19eef; --violet: #a855f7;
+      --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+      --serif: "Instrument Serif", ui-serif, Georgia, serif;
+      --mono: ui-monospace, "SF Mono", Menlo, monospace;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    svg { display: block; }
+    .wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; }
+    .skip { position: absolute; left: -999px; top: 8px; background: #fff; color: #120f17; padding: 8px 12px; border-radius: 10px; z-index: 20; }
+    .skip:focus { left: 8px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+    .serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.03em; }
+
+    /* Nav */
+    .nav { position: sticky; top: 14px; z-index: 10; display: flex; justify-content: center; padding: 0 16px; }
+    .nav-inner { display: flex; align-items: center; gap: 28px; padding: 8px 8px 8px 18px; border-radius: 100px;
+      background: rgba(27,23,34,.82); border: 1px solid var(--line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .logo { display: flex; align-items: center; gap: 9px; font-weight: 650; letter-spacing: -.02em; font-size: 15px; }
+    .logo svg { width: 22px; height: 22px; }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    @media (max-width: 720px) { .nav-links { display: none; } }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 100px;
+      font-weight: 600; font-size: 15px; border: 1px solid var(--line-2); transition: transform .15s, background .15s, opacity .15s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.white { background: #fff; color: #120f17; border-color: #fff; }
+    .btn.white:hover { opacity: .9; }
+    .btn.ghost { background: rgba(255,255,255,.04); }
+    .btn.ghost:hover { background: rgba(255,255,255,.09); }
+    .btn.sm { height: 36px; padding: 0 16px; font-size: 14px; }
+    .btn svg { width: 17px; height: 17px; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 104px 0 0; position: relative; }
+    .badge { width: 72px; height: 72px; border-radius: 20px; margin: 0 auto 28px; display: grid; place-items: center;
+      background: linear-gradient(160deg, #251c32, #120f17); border: 1px solid var(--line-2); box-shadow: 0 20px 60px rgba(168,85,247,.18), inset 0 1px 0 rgba(255,255,255,.12); }
+    .badge svg { width: 38px; height: 38px; }
+    h1 { font-size: clamp(46px, 8vw, 84px); line-height: 1; letter-spacing: -.05em; font-weight: 700; margin: 0 auto 24px; max-width: 12ch; }
+    h1 .serif { font-size: 1.04em; }
+    .lede { color: var(--muted); font-size: clamp(16px, 1.8vw, 19px); max-width: 600px; margin: 0 auto 34px; }
+    .lede b { color: #fff; font-weight: 500; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .fine { display: flex; gap: 8px 22px; justify-content: center; flex-wrap: wrap; margin-top: 22px; font-size: 13px; color: var(--muted); }
+    .fine span { display: inline-flex; align-items: center; gap: 7px; }
+    .fine svg { width: 14px; height: 14px; color: #fff; }
+
+    /* Interactive recreation of the installed Admin theme. */
+    .stage { position: relative; margin: 72px auto 0; max-width: 1480px; padding: 0 24px; }
+    .stage::before { content: ""; position: absolute; inset: 5% 8% 12%; border-radius: 50%; background: radial-gradient(ellipse, #7c3aed45, #a855f71c 45%, transparent 72%); filter: blur(42px); pointer-events: none; }
+    .window { --a-bg: #1e1e20; --a-secondary: #2a2a2d; --a-tertiary: #3a3a3c; --a-canvas: #161618; --a-text: #f5f5f7; --a-muted: #aeafb8; --a-border: rgb(255 255 255 / 8%); --a-brand: #0a84ff; position: relative; border: 1px solid #ffffff24; border-radius: 22px; background: var(--a-canvas); color: var(--a-text); box-shadow: 0 30px 110px #06001080, 0 0 70px #7c3aed18; text-align: left; overflow: hidden; }
+    .titlebar { height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border-bottom: 1px solid var(--line); min-width: 0; }
+    .titlebar > i { width: 12px; height: 12px; flex: none; border-radius: 50%; background: #3a3a3c; }
+    .titlebar > i:nth-child(1) { background: #ff5f57; } .titlebar > i:nth-child(2) { background: #febc2e; } .titlebar > i:nth-child(3) { background: #28c840; }
+    .titlebar .url { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto; min-width: 0; max-width: 72%; font: 12px var(--mono); color: var(--a-muted, var(--muted)); background: #ffffff06; border: 1px solid #ffffff12; padding: 4px 14px; border-radius: 7px; }
+    .url > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .brand-mark { display: inline-flex; align-items: center; flex: none; width: 24px; height: 24px; }
+    .brand-mark svg { width: 100%; height: 100%; }
+    .titlebar .brand-mark { width: 17px; height: 17px; }
+    .app { display: grid; grid-template-columns: 224px minmax(0, 1fr); height: 720px; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+    .side { padding: 15px 10px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #3a3a3c transparent; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .side button { font: inherit; color: inherit; border: 0; background: none; display: flex; align-items: center; gap: 8px; width: 100%; border-radius: 7px; padding: 5px 9px; text-align: left; cursor: pointer; }
+    .side button:hover { background: #ffffff14; }
+    .side button.on { background: #0a84ff3d; }
+    .side button small { margin-left: auto; color: var(--a-muted); font-size: 11px; }
+    .side button small.new { color: #74bbff; }
+    .side .grp { font-size: 12px; color: var(--a-muted); padding: 20px 9px 6px; }
+    .side .side-brand { display: flex; align-items: center; gap: 9px; font-weight: 650; padding: 10px 8px 13px; overflow-wrap: anywhere; }
+    .side .side-search { background: var(--a-tertiary); color: #cdced5; margin-bottom: 4px; }
+    .side kbd { margin-left: auto; font: 10px var(--mono); background: #2b2b2e; border-radius: 4px; padding: 1px 4px; }
+    .side-modes { display: flex; border: 1px solid var(--a-border); background: var(--a-secondary); border-radius: 7px; padding: 2px; font-size: 12px; }
+    .side-modes span { width: 50%; text-align: center; padding: 2px; } .side-modes span:first-child { background: var(--a-canvas); border-radius: 5px; }
+    .main { min-width: 0; background: var(--a-bg); border-radius: 14px; margin: 8px 8px 8px 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #3a3a3c transparent; box-shadow: 0 0 0 .5px var(--a-border), 0 8px 24px #0000004d; }
+    .main :focus-visible, .side :focus-visible, .demo-command :focus-visible { outline-color: var(--a-brand); }
+    .main button { font: inherit; color: inherit; cursor: pointer; }
+    .demo-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px; font-size: 12px; }
+    .demo-top button { border: 0; background: none; padding: 0; }
+    .demo-top .avatar { display: grid; place-items: center; width: 27px; height: 27px; background: var(--a-tertiary); border-radius: 50%; font-size: 10px; }
+    .menu-toggle { display: none; }
+    .demo-body { padding: 6px 24px 24px; }
+    .main-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .main-head h4 { font-size: 26px; font-weight: 650; line-height: 1.25; letter-spacing: -.025em; margin: 0; overflow-wrap: anywhere; }
+    .main-head p { font-size: 12px; color: var(--a-muted); margin: 4px 0 0; }
+    .a-btn, .main-head .pill { display: inline-flex; align-items: center; justify-content: center; font-size: 12px !important; border: 1px solid var(--a-border); border-radius: 7px; padding: 6px 11px; background: none; white-space: nowrap; }
+    .main-head .pill, .a-btn.primary { background: var(--a-brand); color: #fff; border-color: transparent; }
+    .main .quiet { color: var(--a-muted); font-size: 12px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .toolbar input { max-width: 100%; width: 185px; margin-right: auto; }
+    .main input, .main select, .main textarea, .demo-command input { background: transparent; color: var(--a-text); border: 1px solid var(--a-border); border-radius: 7px; padding: 7px 9px; min-width: 0; font: inherit; }
+    .main input::placeholder { color: var(--a-muted); }
+    .main select option { background: var(--a-secondary); }
+    .filter-box { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px; margin-bottom: 12px; background: var(--a-secondary); border-radius: 9px; }
+    .filter-box label { display: flex; align-items: center; gap: 7px; font-size: 12px; }
+    .table-scroll { max-width: 100%; min-width: 0; overflow-x: auto; border: 1px solid var(--a-border); border-radius: 12px; scrollbar-width: thin; scrollbar-color: var(--a-tertiary) transparent; }
+    .demo-table { width: 100%; min-width: 590px; border-collapse: collapse; font-size: 13px; white-space: nowrap; text-align: left; }
+    .demo-table th { background: var(--a-secondary); color: var(--a-muted); font-weight: 400; height: 44px; }
+    .demo-table th, .demo-table td { padding: 12px 16px; border-bottom: 1px solid var(--a-border); }
+    .demo-table tr:last-child td { border-bottom: 0; }
+    .demo-table tbody tr:hover { background: #ffffff09; }
+    .demo-table td button { border: 0; background: none; padding: 0; text-decoration: underline; text-decoration-color: #ffffff30; text-underline-offset: 3px; font-weight: 600; }
+    .demo-table input[type=checkbox] { accent-color: var(--a-brand); }
+    .status { display: inline-flex; border-radius: 5px; padding: 1px 5px; background: #ffffff14; font-size: 11px; }
+    .status.published, .status.closed { background: #30d15824; color: #75e596; }
+    .status.new { background: #ff9f0a24; color: #ffc574; }
+    .table-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--a-muted); font-size: 12px; padding: 18px 0; }
+    .tabs { display: flex; width: fit-content; max-width: 100%; overflow-x: auto; gap: 2px; padding: 2px; background: var(--a-tertiary); border-radius: 7px; margin-bottom: 18px; }
+    .tabs button { background: none; border: 0; border-radius: 6px; padding: 6px 13px; color: #c7c7d0; white-space: nowrap; font-size: 12px; }
+    .tabs button.on { background: var(--a-bg); color: var(--a-text); box-shadow: 0 1px 2px #00000040; }
+    .edit { display: grid; grid-template-columns: minmax(0,1fr) 210px; gap: 22px; }
+    .fields { display: grid; gap: 15px; align-content: start; min-width: 0; }
+    .fld label { display: block; color: var(--a-text); font-size: 12px; margin-bottom: 5px; }
+    .fld input, .fld select, .fld textarea { width: 100%; background: #ffffff03; }
+    .fld textarea { min-height: 74px; resize: vertical; }
+    .field-group { padding: 16px; border-radius: 12px; background: var(--a-secondary); display: grid; gap: 14px; }
+    .field-group h5 { font-size: 14px; margin: 0; } .field-group p { color: var(--a-muted); font-size: 12px; margin: -7px 0 0; }
+    .edit-aside { display: grid; align-content: start; gap: 15px; border-left: 1px solid var(--a-border); padding-left: 18px; min-width: 0; }
+    .asset-field { display: flex; align-items: center; gap: 10px; border: 1px solid var(--a-border); padding: 10px; border-radius: 7px; min-width: 0; }
+    .asset-field select { width: 100%; }
+    .asset-field .brand-mark { width: 30px; height: 30px; }
+    .setting-edit { grid-template-columns: minmax(0,1fr) minmax(230px,.8fr); }
+    .preview { align-self: start; border: 1px solid var(--a-border); border-radius: 12px; overflow: hidden; background: #f6f5f2; color: #252629; font-size: 12px; min-width: 0; }
+    .preview .preview-label { padding: 7px 12px; background: var(--a-secondary); color: var(--a-muted); font-size: 11px; }
+    .preview .ph { display: flex; align-items: center; gap: 7px; padding: 14px; border-bottom: 1px solid #25262918; overflow-wrap: anywhere; }
+    .preview .ph strong { font-size: 13px; } .preview .ph small { margin-left: auto; }
+    .preview .hero-i { height: 140px; display: flex; align-items: flex-end; padding: 18px; color: #fff; font-size: 21px; font-weight: 600; line-height: 1.2; background: var(--tenant-accent); }
+    .preview .body { padding: 18px; } .preview .btn-i { display: inline-block; margin-top: 10px; background: var(--tenant-accent); color: #fff; padding: 7px 12px; border-radius: 6px; }
+    .demo-colour { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; font-size: 11px; color: var(--a-muted); padding: 12px 14px; background: var(--a-secondary); }
+    .demo-colour input { width: 32px; height: 26px; padding: 2px; }
+    .dash-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-bottom: 16px; }
+    .dash-card { padding: 17px; border-radius: 16px; background: var(--a-secondary); min-width: 0; }
+    .dash-card h5 { font-size: 13px; margin: 0 0 12px; font-weight: 600; }
+    .dash-card p { font-size: 12px; color: var(--a-muted); margin: 5px 0; }
+    .dash-metrics strong { display: block; font-size: 27px; line-height: 1.3; }
+    .dash-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+    .dash-grid .wide { grid-column: span 2; }
+    .setup-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-radius: 12px; background: #0a84ff24; font-size: 12px; margin-bottom: 16px; }
+    .activity-bars { display: flex; gap: 5px; align-items: flex-end; height: 60px; } .activity-bars i { flex: 1; background: #0a84ff80; border-radius: 3px; }
+    .system-line { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--a-muted); margin: 7px 0; }
+    .empty { color: var(--a-muted); padding: 30px 14px; text-align: center; font-size: 13px; }
+    .toast { position: absolute; right: 18px; bottom: 18px; max-width: calc(100% - 36px); background: #f5f5f7; color: #1e1e20; padding: 10px 16px; font-size: 13px; border-radius: 9px; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; pointer-events: none; z-index: 5; }
+    .toast.show { opacity: 1; transform: none; }
+    .hint { position: relative; text-align: center; color: var(--muted); font-size: 12px; margin: 18px 0 0; }
+    .demo-command { width: min(480px,calc(100% - 32px)); max-height: 75vh; padding: 12px; border: 1px solid #ffffff24; border-radius: 14px; background: #2b2b2e; color: #f5f5f7; box-shadow: 0 24px 80px #06001090; }
+    .demo-command::backdrop { background: #060010a0; }
+    .demo-command header { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 12px; font-size: 13px; }
+    .demo-command header button { color: #f5f5f7; background: transparent; border: 0; padding: 5px 8px; cursor: pointer; }
+    .demo-command input { width: 100%; margin-bottom: 8px; }
+    .demo-command [role=option] { display: flex; justify-content: space-between; gap: 12px; padding: 9px; border-radius: 7px; font-size: 13px; cursor: pointer; }
+    .demo-command [aria-selected=true] { background: #0a84ff3d; }
+    .demo-command small { color: #b8b8c4; }
+    @media (max-width: 1000px) { .app { grid-template-columns: 190px minmax(0,1fr); } .side { font-size: 12px; } .edit, .setting-edit { grid-template-columns: 1fr; } .edit-aside { border-left: 0; border-top: 1px solid var(--a-border); padding: 15px 0 0; grid-template-columns: repeat(2,minmax(0,1fr)); } .dash-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } .dash-grid { grid-template-columns: 1fr; } .dash-grid .wide { grid-column: auto; } }
+    @media (max-width: 640px) { .stage { padding: 0 12px; margin-top: 50px; } .window { border-radius: 15px; } .titlebar { padding: 0 12px; gap: 5px; } .titlebar > i { width: 9px; height: 9px; } .titlebar .url { padding: 4px 7px; font-size: 10px; max-width: 81%; } .app { display: block; height: 690px; position: relative; } .side { display: none; position: absolute; inset: 0 auto 0 0; width: min(260px,86%); z-index: 4; background: var(--a-canvas); box-shadow: 16px 0 40px #06001080; font-size: 14px; } .app.nav-open .side { display: flex; } .main { height: 100%; margin: 0; border-radius: 0; } .demo-top { padding: 16px; } .demo-top .menu-toggle { display: inline-flex; padding: 6px; margin-right: 8px; border: 1px solid var(--a-border); border-radius: 5px; } .demo-body { padding: 6px 16px 20px; } .main-head h4 { font-size: 24px; } .toolbar input { width: 100%; flex-basis: 100%; } .edit-aside { grid-template-columns: 1fr; } .hint { padding-inline: 8px; } }
+
+    /* Logos strip */
+    .strip { margin: 72px auto 0; text-align: center; color: var(--dim); font-size: 13px; }
+    .strip .row { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 44px; margin-top: 18px; color: #bdbdbd; font-weight: 600; letter-spacing: -.01em; font-size: 17px; }
+
+    /* Section */
+    section { padding: 140px 0 0; }
+    .head { text-align: center; max-width: 760px; margin: 0 auto 56px; }
+    .eyebrow { color: var(--accent); display: inline-block; font-size: 13px; border: 1px solid var(--line); border-radius: 100px; padding: 5px 14px; margin-bottom: 20px; }
+    h2 { font-size: clamp(36px, 5.4vw, 56px); line-height: 1.02; letter-spacing: -.05em; margin: 0 0 18px; font-weight: 700; }
+    .head p { color: var(--muted); font-size: 18px; margin: 0; }
+
+    /* Bento */
+    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .b { border-radius: 30px; border: 1px solid var(--line); background: var(--panel); padding: 30px; position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 320px; }
+    .b h3 { font-size: 22px; letter-spacing: -.03em; margin: 0 0 8px; font-weight: 650; }
+    .b p { color: var(--muted); margin: 0; font-size: 15px; max-width: 42ch; }
+    .b .vis { margin-top: auto; padding-top: 26px; }
+    .c2 { grid-column: span 2; } .c3 { grid-column: span 3; } .c4 { grid-column: span 4; }
+    @media (max-width: 960px) { .c2, .c3, .c4 { grid-column: span 6; } }
+
+    /* Visuals inside bento */
+    .brandstack { display: grid; gap: 10px; }
+    .bs { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--panel-2); border: 1px solid var(--line); font-size: 14px; }
+    .bs .sw { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+    .bs b { font-weight: 550; flex: 1; }
+    .bs code { font: 11px var(--mono); color: var(--muted); }
+    .tree { font: 13px/2 var(--mono); color: #cfcfcf; background: var(--panel-2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; }
+    .tree span { color: var(--dim); }
+    .langs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .langs span { font-size: 13px; padding: 7px 13px; border-radius: 100px; background: var(--panel-2); border: 1px solid var(--line); }
+    .langs span.on { background: #fff; color: #120f17; border-color: #fff; font-weight: 600; }
+    .form { display: grid; gap: 8px; }
+    .form .f { height: 38px; border-radius: 11px; background: var(--panel-2); border: 1px solid var(--line); padding: 0 14px; display: flex; align-items: center; font-size: 13px; color: var(--dim); }
+    .form .ok { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+    .form .ok i { width: 16px; height: 16px; border-radius: 5px; background: #28c840; display: grid; place-items: center; }
+    .form .send { height: 38px; border-radius: 11px; background: #fff; color: #120f17; font-weight: 600; font-size: 13px; display: grid; place-items: center; }
+    .palette { border-radius: 16px; background: var(--panel-2); border: 1px solid var(--line); overflow: hidden; font-size: 13px; }
+    .palette .q { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+    .palette .q kbd { font: 11px var(--mono); color: var(--muted); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; }
+    .palette .r { padding: 9px 14px; color: #bdbdbd; display: flex; justify-content: space-between; }
+    .palette .r.on { background: rgba(124,58,237,.22); color: #fff; }
+    .palette .r small { color: var(--dim); }
+    .bars { display: flex; gap: 6px; align-items: flex-end; height: 86px; }
+    .bars i { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, var(--violet), rgba(168,85,247,.15)); }
+    .ship { font: 13px/1.9 var(--mono); background: var(--panel-2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; color: #cfcfcf; }
+    .ship .g { color: #28c840; } .ship .d { color: var(--dim); }
+
+    /* Stack carousel: its scroll container owns horizontal overflow. */
+    .stack-carousel { min-width: 0; }
+    .stack { width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent); overscroll-behavior-x: contain; }
+    .stack::-webkit-scrollbar { display: none; }
+    .stack-track { display: flex; width: max-content; gap: 16px; }
+    .stack-set { display: flex; gap: 16px; flex: none; }
+    .sk { width: 228px; flex: none; border-radius: 24px; border: 1px solid var(--line); background: var(--panel-2); padding: 24px; }
+    .sk small { color: var(--accent); font-size: 12px; display: block; margin-bottom: 32px; }
+    .sk b { font-size: 18px; letter-spacing: -.02em; font-weight: 650; display: block; }
+    .sk span { color: var(--muted); font-size: 13px; }
+    .stack-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .stack-controls button { font: 12px var(--sans); background: var(--panel-2); border: 1px solid var(--line-2); color: var(--text); border-radius: 100px; padding: 8px 14px; cursor: pointer; }
+    .stack-controls span { color: var(--muted); font-size: 12px; }
+    @media (prefers-reduced-motion: reduce) { .stack-set[aria-hidden] { display: none; } .stack { scroll-snap-type: x mandatory; } .sk { scroll-snap-align: start; } .motion-control { display: none; } }
+
+    /* Quick start */
+    .term { max-width: 820px; margin: 0 auto; border-radius: 30px; border: 1px solid var(--line-2); background: #120f17; overflow: hidden; box-shadow: 0 40px 100px rgba(124,58,237,.15); }
+    .term .titlebar { justify-content: space-between; }
+    .copy { font: 12px var(--sans); color: var(--muted); background: rgba(255,255,255,.04); border: 1px solid var(--line-2); border-radius: 100px; padding: 5px 12px; cursor: pointer; }
+    .copy:hover { color: #fff; }
+    pre { margin: 0; padding: 26px 30px; overflow-x: auto; font: 14px/1.85 var(--mono); color: #d8d8d8; }
+    pre .p { color: var(--accent); user-select: none; } pre .c { color: var(--dim); }
+
+    /* FAQ */
+    .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+    details { border-radius: 20px; border: 1px solid var(--line); background: var(--panel); padding: 0 24px; }
+    summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 550; font-size: 16px; display: flex; justify-content: space-between; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--muted); font-size: 20px; line-height: 1; transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--muted); margin: 0 0 20px; }
+
+    /* Final */
+    .final { text-align: center; padding: 160px 0 120px; position: relative; }
+    .final::before { content: ""; position: absolute; left: 50%; top: 40%; width: min(640px, 100%); height: 320px; transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, rgba(168,85,247,.25), transparent 70%); filter: blur(30px); pointer-events: none; }
+    .final > * { position: relative; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 10px 22px; } footer nav a:hover { color: #fff; }
+
+    /* Reveal */
+    .rv { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .rv.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+
+    /* Interactive bento */
+    .b button, .b input { font: inherit; color: inherit; }
+    button.bs { width: 100%; text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+    button.bs:hover { transform: translateX(3px); }
+    button.bs.on { border-color: rgba(255,255,255,.4); background: #251d30; }
+    button.bs.on code::before { content: "● live  "; color: #28c840; }
+    .tree-i { font: 13px/1 var(--mono); background: var(--panel-2); border: 1px solid var(--line); border-radius: 16px; padding: 10px; }
+    .tree-i button { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: 0; padding: 7px 8px; border-radius: 8px; cursor: pointer; text-align: left; color: #cfcfcf; }
+    .tree-i button:hover { background: rgba(255,255,255,.05); }
+    .tree-i button.sel { background: rgba(124,58,237,.22); color: #fff; }
+    .tree-i .car { width: 10px; color: var(--dim); transition: transform .15s; display: inline-block; }
+    .tree-i [aria-expanded="true"] .car { transform: rotate(90deg); }
+    .tree-i .url-out { margin: 8px 4px 2px; padding: 9px 10px; border-radius: 9px; border: 1px dashed var(--line-2); color: var(--accent); font-size: 12px; overflow-wrap: anywhere; }
+    .bars { cursor: crosshair; }
+    .bars i { transition: opacity .15s, filter .15s; }
+    .bars:hover i { opacity: .45; }
+    .bars i:hover, .bars i.on { opacity: 1; filter: brightness(1.3); }
+    .chart-tip { font-size: 13px; color: var(--muted); margin-bottom: 10px; min-height: 20px; }
+    .chart-tip b { color: #fff; font-size: 18px; letter-spacing: -.02em; margin-right: 6px; }
+    input.f { color: #fff; outline: none; } input.f::placeholder { color: var(--dim); }
+    input.f:focus { border-color: var(--accent); }
+    input.f.bad { border-color: #ff5f57; }
+    .form button.ok { background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; height: 38px; padding: 0 12px; cursor: pointer; }
+    .form button.ok i { background: none; border: 1.5px solid var(--dim); transition: all .2s; }
+    .form button.ok.spin i { border-color: var(--accent); border-top-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+    .form button.ok.done i { background: #28c840; border-color: #28c840; }
+    .form button.ok.done i::after { content: "✓"; color: #120f17; font-size: 11px; font-weight: 700; line-height: 1; }
+    .form button.ok.bad { border-color: #ff5f57; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    button.send { border: 0; cursor: pointer; transition: opacity .15s; } button.send:hover { opacity: .9; }
+    .form .msg { font-size: 12px; color: var(--muted); min-height: 16px; }
+    .form .msg.good { color: #28c840; }
+    .langs button { font-size: 13px; padding: 7px 13px; border-radius: 100px; background: var(--panel-2); border: 1px solid var(--line); cursor: pointer; transition: all .15s; }
+    .langs button:hover { border-color: var(--line-2); }
+    .langs button.on { background: #fff; color: #120f17; border-color: #fff; font-weight: 600; }
+    #intl [data-i] { transition: opacity .2s; }
+    .palette .q input { background: none; border: 0; outline: none; flex: 1; font-size: 13px; color: #fff; }
+    .palette .q input::placeholder { color: var(--muted); }
+    .palette .r { cursor: pointer; }
+    .palette .r mark { background: none; color: var(--accent); }
+    .palette .none { padding: 12px 14px; color: var(--dim); font-size: 13px; }
+    .ship { min-height: 112px; }
+    .ship .y { color: #febc2e; }
+    .ship-btns { display: flex; gap: 8px; margin-top: 10px; }
+    .ship-btns button { flex: 1; height: 34px; border-radius: 100px; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); cursor: pointer; font-size: 13px; font-weight: 600; }
+    .ship-btns button:first-child { background: #fff; color: #120f17; border-color: #fff; }
+    .ship-btns button:disabled { opacity: .4; cursor: default; }
+    .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .b, .vis, .bs b, .palette .q input { min-width: 0; }
+    .bs { flex-wrap: wrap; } .bs b { overflow-wrap: anywhere; } .bs code { margin-left: auto; }
+    .tree-i button { overflow-wrap: anywhere; line-height: 1.35; }
+    .tree-i .car { flex: none; }
+    .palette .q { gap: 8px; } .palette .q input { width: 100%; }
+    input.f { width: 100%; min-width: 0; }
+    .ship { overflow-wrap: anywhere; }
+    .setup-note { color: var(--muted); font-size: 13px; margin: 0; padding: 0 30px 26px; }
+    .setup-note code, #quick-start .head code { overflow-wrap: anywhere; }
+    .head code { font: .85em var(--mono); color: var(--accent); }
+    .hero { background: radial-gradient(ellipse at 50% 12%, #5227ff12, transparent 52%); }
+    @media (max-width: 640px) { .hero { padding-top: 74px; } section { padding-top: 95px; } .b { padding: 24px; border-radius: 24px; } .head p { font-size: 16px; } pre { padding: 22px; font-size: 12px; } .final { padding: 110px 0 80px; } .bs code { font-size: 10px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="luna-mark" viewBox="0 0 24 24" fill="none">
+<g clip-path="url(#clip0_4418_3461)">
+<path d="M13.2 14.3997C13.2 15.4597 12.74 16.4197 12 17.0797C11.36 17.6597 10.52 17.9997 9.59998 17.9997C7.60998 17.9997 6 16.3897 6 14.3997C6 12.7397 7.13002 11.3397 8.65002 10.9297C9.06002 11.9697 9.94999 12.7797 11.05 13.0797C11.35 13.1597 11.67 13.2097 12 13.2097C12.33 13.2097 12.65 13.1697 12.95 13.0797C13.11 13.4797 13.2 13.9297 13.2 14.3997Z" stroke="#404fd6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.5999 9.6C15.5999 10.07 15.5099 10.52 15.3499 10.93C14.9399 11.97 14.0499 12.78 12.9499 13.08C12.6499 13.16 12.3299 13.21 11.9999 13.21C11.6699 13.21 11.3499 13.17 11.0499 13.08C9.94987 12.78 9.0599 11.98 8.6499 10.93C8.4899 10.52 8.3999 10.07 8.3999 9.6C8.3999 7.61 10.0099 6 11.9999 6C13.9899 6 15.5999 7.61 15.5999 9.6Z" stroke="#404fd6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 14.3999C18 16.3899 16.39 17.9999 14.4 17.9999C13.48 17.9999 12.64 17.6499 12 17.0799C12.74 16.4299 13.2 15.4699 13.2 14.3999C13.2 13.9299 13.11 13.4799 12.95 13.0699C14.05 12.7699 14.94 11.9699 15.35 10.9199C16.87 11.3399 18 12.7399 18 14.3999Z" stroke="#404fd6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 13.2V15C2 20 4 22 9 22H15C20 22 22 20 22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9" stroke="#404fd6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_4418_3461">
+<rect width="24" height="24" fill="none"/>
+</clipPath>
+</defs>
+</symbol>
+      <symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+      <symbol id="ok" viewBox="0 0 16 16"><path d="M3.5 8.3 6.5 11l6-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#top" aria-label="GJX Luna home"><svg aria-hidden="true"><use href="#luna-mark"/></svg>GJX Luna</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a><a href="#stack">Stack</a><a href="#quick-start">Quick start</a><a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn white sm" href="https://github.com/guojunxuan/gjx-luna">GitHub</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="wrap">
+        <div class="badge" aria-hidden="true"><svg><use href="#luna-mark"/></svg></div>
+        <h1>One system. <span class="serif">Any brand.</span></h1>
+        <p class="lede">GJX Luna is a <b>self-hosted, brand-neutral</b> website and CMS for companies that present products, publish content, and collect enquiries. Your brand lives in Site Settings, not in code.</p>
+        <div class="cta">
+          <a class="btn white" href="https://github.com/guojunxuan/gjx-luna"><svg aria-hidden="true"><use href="#gh"/></svg>Get it on GitHub</a>
+          <a class="btn ghost" href="#quick-start">Quick start</a>
+        </div>
+        <div class="fine">
+          <span><svg><use href="#ok"/></svg>Self-hosted, your own data</span>
+          <span><svg><use href="#ok"/></svg>One codebase for every brand</span>
+          <span><svg><use href="#ok"/></svg>Docker + automatic HTTPS</span>
+        </div>
+      </div>
+
+      <div class="stage rv">
+        <div class="window" aria-label="Interactive demo of the GJX Luna Admin">
+          <div class="titlebar"><i></i><i></i><i></i><span class="url" id="demo-url">northfield-tea.com/admin/collections/products</span></div>
+          <div class="app">
+            <nav class="side" id="demo-side" aria-label="Demo Admin navigation"></nav>
+            <div class="main" id="demo-main" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="hint">Interactive Admin recreation · sample data · edits stay in this page. Try Filters, Create New or Site Settings.</p>
+      </div>
+      <div class="strip wrap">
+        Built on a modern, open stack
+        <div class="row"><span>Payload CMS 4</span><span>Next.js 16</span><span>React 19</span><span>MongoDB 7</span><span>Docker</span><span>Caddy</span></div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow">Features</span>
+          <h2>Everything your website needs, <span class="serif">already built in.</span></h2>
+          <p>Product catalogue, publishing, enquiries and internationalisation, all managed from one polished Admin.</p>
+        </div>
+        <div class="bento">
+          <article class="b c3 rv">
+            <h3>Brand-neutral by design</h3>
+            <p>Name, logos, favicon, social links and legal details are all configured in the Admin. Pick a brand and watch the Admin demo above re-brand itself.</p>
+            <div class="vis brandstack" role="radiogroup" aria-label="Apply an example brand to the demo">
+              <button type="button" class="bs on" role="radio" aria-checked="true" data-brand-pick="Northfield Tea|Single-origin teas, carefully sourced.|#2f7d5b"><span class="sw" style="background:linear-gradient(135deg,#2f7d5b,#9fd3a8)"></span><b>Northfield Tea</b><code>instance-a</code></button>
+              <button type="button" class="bs" role="radio" aria-checked="false" data-brand-pick="Harbor Instruments|Precision instruments for the lab.|#1f4fa8"><span class="sw" style="background:linear-gradient(135deg,#1f4fa8,#8fb0ff)"></span><b>Harbor Instruments</b><code>instance-b</code></button>
+              <button type="button" class="bs" role="radio" aria-checked="false" data-brand-pick="Ember Ceramics|Hand-thrown ceramics, fired in small batches.|#a84a1f"><span class="sw" style="background:linear-gradient(135deg,#a84a1f,#ffc08f)"></span><b>Ember Ceramics</b><code>instance-c</code></button>
+            </div>
+          </article>
+          <article class="b c3 rv">
+            <h3>Product catalogue</h3>
+            <p>Category and product slugs form /products/category/product URLs. Expand a category, then pick a product.</p>
+            <div class="vis tree-i" id="tree"></div>
+          </article>
+          <article class="b c2 rv">
+            <h3>Blog &amp; case studies</h3>
+            <p>Category tabs, per-page SEO, sharing, drafts and scheduled publishing. Explore this sample publishing chart.</p>
+            <div class="vis">
+              <div class="chart-tip" id="bars-tip">Posts per month</div>
+              <div class="bars" id="bars"></div>
+            </div>
+          </article>
+          <article class="b c2 rv">
+            <h3>Quote Requests</h3>
+            <p>Request-a-quote forms use Turnstile in production. Try this local simulation, then open Quote Requests above.</p>
+            <form class="vis form" id="enq" novalidate>
+              <input class="f" name="company" placeholder="Company" aria-label="Company" autocomplete="off" required maxlength="40">
+              <input class="f" name="email" type="email" placeholder="Work email" aria-label="Work email" autocomplete="off" required maxlength="60">
+              <button type="button" class="ok" id="ts" aria-pressed="false"><i></i><span>Simulate human check</span></button>
+              <button type="submit" class="send">Request a quote</button>
+              <small class="msg" role="status"></small>
+            </form>
+          </article>
+          <article class="b c2 rv" id="intl">
+            <h3 data-i="t">International</h3>
+            <p data-i="d">Multi-language content, region-aware routing, machine-translation backfill and consent-aware GTM. Switch the language.</p>
+            <div class="vis langs" role="radiogroup" aria-label="Content language"></div>
+          </article>
+          <article class="b c4 rv">
+            <h3>A polished Admin</h3>
+            <p>A removable macOS-style theme and a command palette that takes you anywhere. Type, use ↑ ↓ and press Enter.</p>
+            <div class="vis palette">
+              <div class="q"><input role="combobox" aria-expanded="true" aria-autocomplete="list" id="pal-q" placeholder="Search or jump to…" aria-label="Command palette" aria-controls="pal-list" autocomplete="off"><kbd>⌘K</kbd></div>
+              <div id="pal-list" role="listbox" aria-label="Results"></div>
+            </div>
+          </article>
+          <article class="b c2 rv">
+            <h3>Production ready</h3>
+            <p>Docker, Compose + Caddy with automatic HTTPS and versioned images. Try a simulated upgrade and rollback.</p>
+            <div class="vis">
+              <div class="ship" id="ship" aria-live="polite"><span class="d">$</span> docker compose ps<br><span class="g">✓</span> v1.0.0 healthy · demo</div>
+              <div class="ship-btns"><button type="button" data-ship="upgrade">Upgrade</button><button type="button" data-ship="rollback">Roll back</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow">Architecture</span>
+          <h2>A small, dependable stack. <span class="serif">Nothing exotic.</span></h2>
+          <p>Visitor → CDN / TLS → Caddy → Next.js + Payload → MongoDB &amp; object storage.</p>
+        </div>
+        <div class="stack-carousel" role="region" aria-roledescription="carousel" aria-label="Architecture stack">
+          <div class="stack" id="stack-scroll" tabindex="0" aria-label="Technology cards. Use left and right arrows to scroll.">
+            <div class="stack-track"><div class="stack-set">
+              <div class="sk"><small>Content &amp; Admin</small><b>Payload CMS 4</b><span>Model, Admin, APIs</span></div>
+              <div class="sk"><small>Website</small><b>Next.js 16</b><span>React 19, TypeScript</span></div>
+              <div class="sk"><small>Database</small><b>MongoDB 7</b><span>Your content</span></div>
+              <div class="sk"><small>Media</small><b>S3-compatible</b><span>R2 by default</span></div>
+              <div class="sk"><small>Deploy</small><b>Docker</b><span>Docker Compose</span></div>
+              <div class="sk"><small>TLS &amp; proxy</small><b>Caddy</b><span>Automatic HTTPS</span></div>
+              <div class="sk"><small>Delivery</small><b>GitHub Actions</b><span>Versioned GHCR images</span></div>
+              <div class="sk"><small>Spam protection</small><b>Turnstile</b><span>Request-a-quote forms</span></div>
+            </div><div class="stack-set" aria-hidden="true" inert>
+              <div class="sk"><small>Content &amp; Admin</small><b>Payload CMS 4</b><span>Model, Admin, APIs</span></div>
+              <div class="sk"><small>Website</small><b>Next.js 16</b><span>React 19, TypeScript</span></div>
+              <div class="sk"><small>Database</small><b>MongoDB 7</b><span>Your content</span></div>
+              <div class="sk"><small>Media</small><b>S3-compatible</b><span>R2 by default</span></div>
+              <div class="sk"><small>Deploy</small><b>Docker</b><span>Docker Compose</span></div>
+              <div class="sk"><small>TLS &amp; proxy</small><b>Caddy</b><span>Automatic HTTPS</span></div>
+              <div class="sk"><small>Delivery</small><b>GitHub Actions</b><span>Versioned GHCR images</span></div>
+              <div class="sk"><small>Spam protection</small><b>Turnstile</b><span>Request-a-quote forms</span></div>
+            </div></div>
+          </div>
+          <div class="stack-controls"><button type="button" data-stack="prev" aria-label="Previous technology cards" aria-controls="stack-scroll">← Previous</button><button type="button" class="motion-control" data-stack="pause" aria-pressed="false" aria-controls="stack-scroll">Pause carousel</button><button type="button" data-stack="next" aria-label="Next technology cards" aria-controls="stack-scroll">Next →</button><span>Scroll to explore</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quick-start">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow">Quick start</span>
+          <h2>Running locally <span class="serif">in minutes.</span></h2>
+          <p>Use Node.js 24.22.3+ (24.x) or 26.13.1+, Corepack (pnpm 9.15.4), and MongoDB. In <code>.env</code>, replace <code>PAYLOAD_SECRET</code> with a random value and set <code>DISABLE_R2_STORAGE=true</code> for local uploads.</p>
+        </div>
+        <div class="term rv">
+          <div class="titlebar"><span style="display:flex;gap:8px"><i></i><i></i><i></i></span><button class="copy" type="button" data-copy="code">Copy</button></div>
+<pre id="code"><span class="p">$ </span>git clone https://github.com/guojunxuan/gjx-luna.git
+<span class="p">$ </span>cd gjx-luna
+<span class="p">$ </span>corepack enable
+<span class="p">$ </span>corepack pnpm install --frozen-lockfile
+<span class="p">$ </span>cp .env.example .env   <span class="c"># edit .env as described above</span>
+<span class="p">$ </span>openssl rand -hex 32   <span class="c"># paste this value into PAYLOAD_SECRET</span>
+<span class="p">$ </span>corepack pnpm generate:importmap
+<span class="p">$ </span>DATABASE_URI=mongodb://127.0.0.1:27017/gjx-luna corepack pnpm dev</pre>
+          <p class="setup-note">Website: <code>http://localhost:3000</code> · Admin: <code>/admin</code><br>Create the first user, then open Site Settings. R2 credentials are needed when you enable remote storage.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="head rv"><span class="eyebrow">FAQ</span><h2>Questions, <span class="serif">answered.</span></h2></div>
+        <div class="faq rv">
+          <details><summary>What does “brand-neutral” mean?</summary><p>No brand is hard-coded. Name, logos, favicon, social links and legal details are configured in Site Settings, so the same code powers any brand.</p></details>
+          <details><summary>Where is my content stored?</summary><p>In your own MongoDB database and your own S3-compatible object storage. Cloudflare R2 is the default adapter, and it can be replaced.</p></details>
+          <details><summary>How do I run several brands?</summary><p>Deploy one instance per brand, each with its own database, storage and domain. Every instance runs the same codebase and gets the same upgrades.</p></details>
+          <details><summary>How is it deployed?</summary><p>As a Docker image with Docker Compose and Caddy for automatic HTTPS. Releases are versioned, with versioned image upgrades and rollback. See the <a href="https://github.com/guojunxuan/gjx-luna/blob/main/docs/deployment.md" style="color:#fff;text-decoration:underline">deployment guide</a>.</p></details>
+          <details><summary>How can I get in touch?</summary><p>Email <a href="mailto:guojunxuan6@gmail.com" style="color:#fff;text-decoration:underline">guojunxuan6@gmail.com</a> for questions, support or partnerships.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <div class="final">
+      <div class="wrap">
+        <div class="badge" aria-hidden="true"><svg><use href="#luna-mark"/></svg></div>
+        <h2>Launch your next brand <span class="serif">on Luna.</span></h2>
+        <p class="lede">Self-host it, own your content, and run every brand from a single codebase.</p>
+        <div class="cta">
+          <a class="btn white" href="https://github.com/guojunxuan/gjx-luna"><svg aria-hidden="true"><use href="#gh"/></svg>Star on GitHub</a>
+          <a class="btn ghost" href="mailto:guojunxuan6@gmail.com">Contact us</a>
+        </div>
+        <p class="fine">Questions or partnership? <a href="mailto:guojunxuan6@gmail.com" style="color:#fff;text-decoration:underline;text-underline-offset:3px">guojunxuan6@gmail.com</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="logo" href="#top"><svg aria-hidden="true" style="width:18px;height:18px"><use href="#luna-mark"/></svg>GJX Luna</a>
+      <nav aria-label="Footer">
+        <a href="https://github.com/guojunxuan/gjx-luna">GitHub</a>
+        <a href="https://github.com/guojunxuan/gjx-luna/tree/main/docs">Docs</a>
+        <a href="https://github.com/guojunxuan/gjx-luna/releases">Releases</a>
+        <a href="mailto:guojunxuan6@gmail.com">guojunxuan6@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const side = document.getElementById('demo-side'), main = document.getElementById('demo-main'), url = document.getElementById('demo-url')
+    const app = document.querySelector('.app'), win = document.querySelector('.window')
+    if (!side || !main) return
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+    const slug = (v) => String(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'your-brand'
+    // A single SVG definition per brand, shared by every demo mark location.
+    const MARKS = {
+      tea: '<path d="M5 18C3 9 10 4 20 4c0 10-5 16-13 14M5 21 16 10M10 16v-5m0 5h5"/>',
+      harbor: '<circle cx="12" cy="12" r="8"/><path d="m12 5 3 7-3 7-3-7 3-7Zm-10 7h3m14 0h3"/>',
+      ember: '<path d="M5 8h14l-2 12H7L5 8Zm2-4h10M8 12h8M9 16h6"/>',
+    }
+    const BRANDS = [
+      { name: 'Northfield Tea', tagline: 'Single-origin teas, carefully sourced.', accent: '#2f7d5b', mark: 'tea' },
+      { name: 'Harbor Instruments', tagline: 'Precision instruments for the lab.', accent: '#1f4fa8', mark: 'harbor' },
+      { name: 'Ember Ceramics', tagline: 'Hand-thrown ceramics, fired in small batches.', accent: '#a84a1f', mark: 'ember' },
+    ]
+    // The browser favicon falls back to the project's public/favicon.svg.
+    const fallback = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0068d9"/><path fill="#fff" fill-rule="evenodd" d="M13.9 7.5h4.2l6.6 17h-4.3l-1.3-3.7h-6.2l-1.3 3.7H7.3l6.6-17Zm.1 10.1h4l-2-5.8-2 5.8Z"/></svg>'
+    const state = {
+      view: 'products', open: null, editTab: 'Overview', settingsTab: 'Brand', filter: 'All', category: 'All', query: '', filters: false,
+      brand: { ...BRANDS[0] },
+      products: [
+        { title: 'Spring Green Tea', category: 'Tea', status: 'Published', publishedAt: 'Nov 24, 2026', summary: 'A bright, fresh green tea from the first spring harvest.' },
+        { title: 'Roasted Oolong', category: 'Tea', status: 'Published', publishedAt: 'Nov 22, 2026', summary: 'Slow-roasted leaves with a smooth, lasting finish.' },
+        { title: 'Ceramic Gaiwan', category: 'Teaware', status: 'Draft', publishedAt: '', summary: 'A porcelain gaiwan for everyday brewing.' },
+        { title: 'Travel Tea Set', category: 'Gift sets', status: 'Draft', publishedAt: '', summary: 'A compact tea ritual, wherever you go.' },
+        { title: 'Golden Black Tea', category: 'Tea', status: 'Published', publishedAt: 'Nov 20, 2026', summary: 'A full-bodied tea with notes of honey.' },
+        { title: 'Floral Jasmine', category: 'Tea', status: 'Published', publishedAt: 'Nov 18, 2026', summary: 'Green tea scented with fresh jasmine blossoms.' },
+        { title: 'Cast Iron Kettle', category: 'Teaware', status: 'Published', publishedAt: 'Nov 15, 2026', summary: 'A kettle made for slow mornings.' },
+      ],
+      quotes: [
+        { name: 'Lena Fischer', email: 'lena@example.com', company: 'Atelier Berlin', productTitle: 'Spring Green Tea', message: 'Please send your wholesale price list.', status: 'New', createdAt: 'Nov 29, 2026' },
+        { name: 'Kenji Mori', email: 'kenji@example.com', company: 'Mori Studio', productTitle: 'Travel Tea Set', message: 'We are looking for 200 gift sets.', status: 'New', createdAt: 'Nov 28, 2026' },
+        { name: 'Ana Ruiz', email: 'ana@example.com', company: 'Casa Madrid', productTitle: 'Roasted Oolong', message: 'Interested in a distributor partnership.', status: 'Contacted', createdAt: 'Nov 27, 2026' },
+        { name: 'Tom Hale', email: 'tom@example.com', company: 'Hale & Co.', productTitle: 'Ceramic Gaiwan', message: 'Could you share the specifications?', status: 'Closed', createdAt: 'Nov 25, 2026' },
+      ],
+    }
+    const GROUPS = [
+      ['Products', [['products','Products'],['product-categories','Product Categories'],['quote-requests','Quote Requests']]],
+      ['Content', [['pages','Pages'],['blogs','Blogs'],['blog-categories','Blog Categories'],['case-studies','Case Studies'],['forms','Forms'],['form-submissions','Form Submissions']]],
+      ['Assets', [['media','Media'],['documents','Documents'],['site-assets','Site Assets'],['folders','Folders']]],
+      ['Site', [['users','Users'],['redirects','Redirects'],['search','Search Results'],['header','Header'],['footer','Footer'],['site-settings','Site Settings'],['settings','Settings']]],
+    ]
+    const GLOBALS = ['header','footer','site-settings','settings']
+    const LABELS = Object.fromEntries(GROUPS.flatMap(([,items]) => items))
+    const newCount = () => state.quotes.filter((q) => q.status === 'New').length
+    const name = () => state.brand.name.trim() || 'Admin'
+    const mark = (brand = state.brand) => `<span class="brand-mark" data-brand-mark="${esc(brand.mark || 'default')}" data-brand-accent="${esc(brand.accent)}" aria-hidden="true" style="color:${esc(brand.accent)}">${MARKS[brand.mark] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${MARKS[brand.mark]}</svg>` : fallback}</span>`
+    const brandLabel = () => `${mark()}<span data-brand-name>${esc(name())}</span>`
+    const badge = (status) => `<span class="status ${slug(status)}">${esc(status)}</span>`
+    const select = (id, label, choices, value, attr = '') => `<div class="fld"><label for="${id}">${label}</label><select id="${id}" ${attr}>${choices.map((x) => `<option${x === value ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`
+    const input = (id, label, value, attr = '') => `<div class="fld"><label for="${id}">${label}</label><input id="${id}" value="${esc(value)}" ${attr}></div>`
+    const area = (id, label, value, attr = '') => `<div class="fld"><label for="${id}">${label}</label><textarea id="${id}" ${attr}>${esc(value)}</textarea></div>`
+    const tabs = (items, current, data) => `<div class="tabs" role="tablist" aria-label="${data === 'edit-tab' ? 'Product fields' : 'Settings sections'}">${items.map((t) => `<button type="button" role="tab" aria-selected="${current === t}" tabindex="${current === t ? 0 : -1}" class="${current === t ? 'on' : ''}" data-${data}="${esc(t)}">${esc(t)}</button>`).join('')}</div>`
+    let toastTimer
+    const toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); win.append(toastEl)
+    const toast = (message) => { clearTimeout(toastTimer); toastEl.textContent = message; toastEl.classList.add('show'); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500) }
+    function updateBrand() {
+      document.querySelectorAll('[data-mark-slot]').forEach((el) => { el.innerHTML = mark() })
+      document.querySelectorAll('[data-brand-name]').forEach((el) => { el.textContent = name() })
+      document.querySelectorAll('[data-brand-tagline]').forEach((el) => { el.textContent = state.brand.tagline })
+      win.style.setProperty('--tenant-accent', state.brand.accent)
+      const path = state.view === 'dashboard' ? '' : `${GLOBALS.includes(state.view) ? 'globals' : 'collections'}/${state.view}${state.open !== null ? '/sample-' + (state.open + 1) : ''}`
+      url.innerHTML = `<span data-mark-slot>${mark()}</span><span>${esc(slug(name()))}.com/admin${path ? '/' + path : ''}</span>`
+      url.setAttribute('aria-label', `${name()} · ${slug(name())}.com/admin/${path}`)
+      const preview = main.querySelector('.preview')
+      if (preview) preview.style.setProperty('--tenant-accent', state.brand.accent)
+    }
+    function renderSide() {
+      side.innerHTML = `<div class="side-modes" aria-hidden="true"><span>☰</span><span>▱</span></div><div class="side-brand">${brandLabel()}</div><button type="button" class="side-search" data-search aria-haspopup="dialog">⌕ <span>Search</span><kbd>⌘K</kbd></button>${GROUPS.map(([group,items]) => `<div class="grp">${group}</div>${items.map(([key,label]) => `<button type="button" data-view="${key}" class="${state.view === key ? 'on' : ''}"${state.view === key ? ' aria-current="page"' : ''}>${label}${key === 'quote-requests' ? `<small class="new" data-quote-count>${newCount()}</small>` : ''}</button>`).join('')}`).join('')}`
+    }
+    const table = (headers, rows) => `<div class="table-scroll" role="region" aria-label="${esc(LABELS[state.view])} table" tabindex="0"><table class="demo-table"><thead><tr>${headers.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows || `<tr><td colspan="${headers.length}" class="empty">No results match your filters.</td></tr>`}</tbody></table></div>`
+    const title = (text, actions = '', sub = '') => `<div class="main-head"><div><h4>${esc(text)}</h4>${sub ? `<p>${esc(sub)}</p>` : ''}</div>${actions}</div>`
+    function productList() {
+      const hits = state.products.map((p,i) => ({...p,i})).filter((p) => (state.filter === 'All' || p.status === state.filter) && (state.category === 'All' || p.category === state.category) && p.title.toLowerCase().includes(state.query.toLowerCase()))
+      return title('Products') + `<div class="toolbar"><input type="search" id="d-search" aria-label="Search products" placeholder="⌕ Search" value="${esc(state.query)}"><button type="button" class="a-btn" data-act="filters" aria-expanded="${state.filters}">Filters ⌄</button><button type="button" class="pill a-btn primary" data-act="create">Create New</button></div>${state.filters ? `<div class="filter-box">${select('d-status-filter','Status',['All','Published','Draft'],state.filter,'data-filter="status"')}${select('d-category-filter','Category',['All','Tea','Teaware','Gift sets'],state.category,'data-filter="category"')}</div>` : ''}` + table(['','Title','Category','Published At','Status'], hits.map((p) => `<tr><td><input type="checkbox" aria-label="Select ${esc(p.title)}"></td><td><button type="button" data-open="${p.i}">${esc(p.title)}</button></td><td>${esc(p.category)}</td><td>${esc(p.publishedAt || '—')}</td><td>${badge(p.status)}</td></tr>`).join('')) + `<div class="table-foot"><span>1 of 1</span><span>${hits.length ? '1–' + hits.length : '0'} of ${hits.length} · Per page: 10</span></div>`
+    }
+    function productEdit() {
+      const p = state.editing
+      const content = {
+        Overview: `<div class="field-group"><h5>Gallery</h5><p>Example image placeholder · media uploads belong to the real Admin.</p><div class="asset-field"><span aria-hidden="true">▧</span> ${esc(slug(p.title))}.jpg</div>${area('d-summary','Summary *',p.summary,'data-prod="summary" maxlength="160"')}${area('d-overview','Overview text',p.overview || '', 'data-prod="overview" maxlength="1500"')}<span class="quiet">Resources · Documents library</span></div>`,
+        Specifications: `<div class="field-group"><h5>Specifications</h5>${input('d-spec-group','Group',p.specGroup || 'General','data-prod="specGroup"')}${input('d-spec-label','Label',p.specLabel || 'Origin','data-prod="specLabel"')}${input('d-spec-value','Value',p.specValue || 'China','data-prod="specValue"')}</div>`,
+        Details: `<div class="field-group"><h5>Product sections</h5><p>Configurable sections for the product detail page.</p>${area('d-details','Section text',p.details || 'Tasting notes and brewing guidance.','data-prod="details"')}</div>`,
+        SEO: `<div class="field-group"><h5>SEO</h5>${input('d-meta-title','Title',p.metaTitle || p.title,'data-prod="metaTitle"')}${area('d-meta-description','Description',p.metaDescription || p.summary,'data-prod="metaDescription"')}</div>`,
+      }
+      return title(p.title || 'Untitled product', `<button type="button" class="a-btn" data-act="back">← Products</button><button type="button" class="a-btn primary" data-act="save">Save ${p.status === 'Draft' ? 'draft' : 'changes'}</button>`, 'Edit · Versions · API') + `<div class="edit"><div class="fields">${input('d-title','Title *',p.title,'data-prod="title" maxlength="120"')}${tabs(Object.keys(content),state.editTab,'edit-tab')}<div role="tabpanel" aria-label="${state.editTab}">${content[state.editTab]}</div></div><aside class="edit-aside">${select('d-product-status','Status',['Draft','Published'],p.status,'data-prod="status"')}${input('d-slug','Slug *',p.slug || slug(p.title),'data-prod="slug"')}${select('d-category','Category *',['Tea','Teaware','Gift sets'],p.category,'data-prod="category"')}${input('d-published','Published At',p.publishedAt,'data-prod="publishedAt"')}<span class="quiet" id="d-product-path">/products/${slug(p.category)}/${slug(p.title)}</span></aside></div>`
+    }
+    function quoteList() {
+      return title('Quote Requests', `<span class="quiet">${newCount()} new · ${state.quotes.length} total</span>`) + table(['Name','Email','Company','Product Title','Status','Created At'], state.quotes.map((q,i) => `<tr><td><button type="button" data-quote="${i}">${esc(q.name)}</button></td><td>${esc(q.email)}</td><td>${esc(q.company)}</td><td>${esc(q.productTitle)}</td><td><select aria-label="Status for ${esc(q.name)}" data-quote-status="${i}">${['New','Contacted','Closed'].map((s) => `<option${s === q.status ? ' selected' : ''}>${s}</option>`).join('')}</select></td><td>${esc(q.createdAt)}</td></tr>`).join(''))
+    }
+    function quoteEdit() {
+      const q = state.quotes[state.open]
+      return title(q.name, '<button type="button" class="a-btn" data-act="back">← Quote Requests</button>') + `<div class="edit"><div class="field-group">${input('dq-name','Name',q.name,'readonly')}${input('dq-email','Email',q.email,'readonly')}${input('dq-company','Company',q.company,'readonly')}${area('dq-message','Message',q.message,'readonly')}</div><aside class="edit-aside">${select('dq-status','Status',['New','Contacted','Closed'],q.status,`data-quote-status="${state.open}"`)}${input('dq-product','Product Title',q.productTitle,'readonly')}</aside></div>`
+    }
+    function settingsView() {
+      const sections = ['Brand','Contact & Social','Legal & Privacy','Integrations','Language']
+      const asset = (id,label) => `<div class="fld"><label for="${id}">${label}</label><div class="asset-field"><span data-mark-slot>${mark()}</span><select id="${id}" data-brand="mark" aria-label="${label}">${Object.keys(MARKS).map((k,i) => `<option value="${k}"${state.brand.mark === k ? ' selected' : ''}>${BRANDS[i].name} · ${id === 'd-logo' ? 'logo' : 'favicon'}.svg</option>`).join('')}<option value=""${!state.brand.mark ? ' selected' : ''}>No asset · default</option></select></div></div>`
+      let fields = `<div class="field-group"><h5>Identity</h5><p>Public identity used throughout the website.</p>${input('d-brand-name','Site Name *',state.brand.name,'data-brand="name" maxlength="80"')}${input('d-tagline','Tagline *',state.brand.tagline,'data-brand="tagline" maxlength="160"')}${area('d-description','Site Description *','Discover our products, stories and craft.','data-demo-only')}</div><div class="field-group"><h5>Assets</h5><p>Shared brand assets used across the website.</p>${asset('d-logo','Logo')}${asset('d-favicon','Favicon')}</div>`
+      if (state.settingsTab !== 'Brand') {
+        const contents = {
+          'Contact & Social': ['Contact Details','Email, phone, address, social links and newsletter settings.'],
+          'Legal & Privacy': ['Company','Legal company name, policy pages and cookie consent.'],
+          Integrations: ['Integrations','Google Tag Manager, Google Translate, Email and Email Notifications.'],
+          Language: ['Languages & Regions','Translation usage, enabled languages and visitor regions.'],
+        }
+        const [heading,copy] = contents[state.settingsTab]
+        fields = `<div class="field-group"><h5>${heading}</h5><p>${copy}</p><span class="quiet">Explore the real Admin to configure these fields.</span><button type="button" class="a-btn" data-settings-tab="Brand">Back to Brand</button></div>`
+      }
+      return title('Site Settings', '<button type="button" class="a-btn primary" data-act="save-settings">Save</button>', 'Edit · API') + tabs(sections,state.settingsTab,'settings-tab') + `<div class="edit setting-edit"><div class="fields">${fields}<button type="button" class="a-btn" data-act="reset-brand">Clear demo identity</button></div><div class="preview"><div class="preview-label">Website preview · demo illustration</div><div class="ph"><span data-mark-slot>${mark()}</span><strong data-brand-name>${esc(name())}</strong><small>Products</small></div><div class="hero-i" data-brand-tagline>${esc(state.brand.tagline)}</div><div class="body">A website with your own identity.<br><span class="btn-i">Explore products →</span></div><label class="demo-colour">Preview colour · demo only <input id="d-accent" type="color" aria-label="Preview colour (demo only)" value="${state.brand.accent}" data-brand="accent"></label></div></div>`
+    }
+    function dashboard() {
+      const published = state.products.filter((p) => p.status === 'Published').length
+      return title('Dashboard', '<button type="button" class="a-btn primary" data-act="create">+ New product</button>', name()) + `<div class="setup-banner"><span>Site setup · Example brand configured</span><button type="button" class="a-btn" data-view="site-settings">Open Site Settings</button></div><div class="dash-metrics" aria-label="Overview">${[['Published products',published],['New quote requests',newCount()],['Blog posts',11],['Enabled languages',6]].map(([label,n]) => `<div class="dash-card"><span class="quiet">${label}</span><strong>${n}</strong></div>`).join('')}</div><div class="dash-grid"><div class="dash-card"><h5>Recent quote requests</h5>${state.quotes.slice(0,3).map((q) => `<p>${esc(q.name)} · ${esc(q.status)}</p>`).join('')}<button type="button" class="a-btn" data-view="quote-requests">View all</button></div><div class="dash-card"><h5>Translations</h5><p>Example languages</p><p>中文 · Deutsch · Français</p><button type="button" class="a-btn" data-view="site-settings" data-section="Language">Manage languages</button></div><div class="dash-card"><h5>Content activity</h5><p>Last 7 days · sample activity</p><div class="activity-bars" aria-hidden="true">${[30,55,40,70,50,90,75].map((h) => `<i style="height:${h}%"></i>`).join('')}</div></div><div class="dash-card wide"><h5>System status</h5>${[['Email','Not configured'],['Translation','Not configured'],['Storage','Local storage'],['Scheduled publishing','No scheduled publications']].map(([k,v]) => `<div class="system-line"><span>${k}</span><span>${v}</span></div>`).join('')}</div><div class="dash-card"><h5>Quick actions</h5><button type="button" class="a-btn" data-view="blogs">New blog</button> <button type="button" class="a-btn" data-view="media">Upload media</button><p>Sample content · local demo</p></div></div>`
+    }
+    function otherView() {
+      const rows = {
+        'product-categories': [['Tea','tea'],['Teaware','teaware'],['Gift sets','gift-sets']],
+        pages: [['Home','home'],['About us','about']], blogs: [['A guide to green tea','Tea · Published'],['How to brew oolong','Tea · Draft']],
+        'blog-categories': [['Tea guides','tea-guides'],['Stories','stories']], 'case-studies': [['A tea room in Copenhagen','Published']],
+        media: [['spring-harvest.jpg','Image · 1600 × 1200'],['studio.jpg','Image · 1800 × 1200']], documents: [['product-catalogue.pdf','PDF · 1.2 MB']],
+        'site-assets': [['logo.svg','image/svg+xml'],['favicon.svg','image/svg+xml']], folders: [['Product photography','Media']],
+        users: [['Alex Morgan','alex@example.com']], forms: [['Newsletter','Confirmation message']], 'form-submissions': [['Newsletter signup','Nov 29, 2026']],
+        redirects: [['/old-products','/products']], search: [['Spring Green Tea','Products']],
+      }
+      if (GLOBALS.includes(state.view)) return title(LABELS[state.view], '', 'Global · settings preview') + `<div class="field-group"><h5>${state.view === 'settings' ? 'Blog · Product' : state.view === 'header' ? 'Navigation & Menu CTA' : 'Footer content & links'}</h5><p>${state.view === 'settings' ? 'Listing heroes, category carousel, search and SEO settings.' : 'Configure the website navigation and shared content in the real Admin.'}</p><span class="quiet">This static demo previews the structure.</span></div>`
+      const heads = state.view === 'product-categories' || state.view === 'blog-categories' ? ['Title','Slug'] : state.view === 'users' ? ['Name','Email'] : ['Title / Name','Details']
+      return title(LABELS[state.view]) + table(heads, (rows[state.view] || []).map((row) => `<tr>${row.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')) + '<p class="quiet">Example records · collection preview</p>'
+    }
+    function render() {
+      renderSide()
+      const content = state.view === 'products' ? (state.open === null ? productList() : productEdit()) : state.view === 'quote-requests' ? (state.open === null ? quoteList() : quoteEdit()) : state.view === 'site-settings' ? settingsView() : state.view === 'dashboard' ? dashboard() : otherView()
+      main.innerHTML = `<div class="demo-top"><span><button type="button" class="menu-toggle" data-act="menu" aria-label="Toggle demo navigation" aria-expanded="${app.classList.contains('nav-open')}">☰</button><button type="button" data-view="dashboard">Dashboard</button>${state.open !== null ? ' / ' + esc(LABELS[state.view]) : ''}</span><span class="avatar" aria-label="Demo account: Alex Morgan">AM</span></div><div class="demo-body">${content}</div>`
+      updateBrand()
+    }
+    function go(view, filter) {
+      const aliases = { categories:'product-categories', blog:'blogs', enquiries:'quote-requests' }
+      view = aliases[view] || view
+      if (view !== 'dashboard' && !LABELS[view]) return
+      state.view = view; state.open = null; state.query = ''; state.category = 'All'; state.filter = filter === 'Drafts' ? 'Draft' : 'All'; state.filters = filter === 'Drafts'; state.settingsTab = 'Brand'
+      app.classList.remove('nav-open'); render(); main.scrollTop = 0
+    }
+    side.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return
+      if (b.hasAttribute('data-search')) { showSearch(); return }
+      const key = b.dataset.view; if (key) { const navScroll = side.scrollTop; go(key); side.scrollTop = navScroll; if (matchMedia('(max-width:640px)').matches) main.querySelector('.menu-toggle').focus(); else side.querySelector(`[data-view="${key}"]`)?.focus() }
+    })
+    main.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return
+      if (b.dataset.view) { go(b.dataset.view); if (b.dataset.section) { state.settingsTab = b.dataset.section; render() } }
+      else if (b.dataset.open !== undefined) { state.open = +b.dataset.open; state.editing = { ...state.products[state.open] }; state.editTab = 'Overview'; render(); main.querySelector('#d-title')?.focus() }
+      else if (b.dataset.quote !== undefined) { state.open = +b.dataset.quote; render() }
+      else if (b.dataset.editTab) { state.editTab = b.dataset.editTab; render(); main.querySelector(`[data-edit-tab="${state.editTab}"]`)?.focus() }
+      else if (b.dataset.settingsTab) { state.settingsTab = b.dataset.settingsTab; render(); main.querySelector(`[data-settings-tab="${state.settingsTab}"]`)?.focus() }
+      else switch (b.dataset.act) {
+        case 'menu': { const open = app.classList.toggle('nav-open'); b.setAttribute('aria-expanded',open); if (open) side.querySelector('[data-search]').focus(); break }
+        case 'filters': state.filters = !state.filters; render(); main.querySelector('[data-act="filters"]')?.focus(); break
+        case 'create': state.view = 'products'; state.products.unshift({title:'Untitled product',category:'Tea',status:'Draft',summary:'',publishedAt:''}); state.open = 0; state.editing = {...state.products[0]}; state.editTab = 'Overview'; render(); main.querySelector('#d-title')?.select(); toast('New product draft'); break
+        case 'back': { const previous = state.open; state.open = null; render(); main.querySelector(`[data-open="${previous}"]`)?.focus(); break }
+        case 'save': {
+          if (!state.editing.title.trim()) { toast('Enter a product title.'); main.querySelector('#d-title')?.focus(); break }
+          if (state.editing.status === 'Published' && !state.editing.summary.trim()) { toast('Summary is required to publish.'); state.editTab = 'Overview'; render(); main.querySelector('#d-summary')?.focus(); break }
+          state.products[state.open] = {...state.editing}; if (state.editing.status === 'Published' && !state.products[state.open].publishedAt) state.products[state.open].publishedAt = 'Nov 29, 2026'
+          state.open = null; render(); toast('Product saved · demo only'); main.querySelector('#d-search')?.focus(); break
+        }
+        case 'save-settings': toast('Site Settings saved · demo only'); break
+        case 'reset-brand': Object.assign(state.brand,{name:'',tagline:'',mark:''}); render(); toast('Identity cleared · default favicon'); break
+      }
+    })
+    main.addEventListener('input', (e) => {
+      const el = e.target
+      if (el.id === 'd-search') { const start = el.selectionStart; state.query = el.value; render(); const next = main.querySelector('#d-search'); next.focus(); if (next.type !== 'search') next.setSelectionRange(start,start) }
+      else if (el.dataset.brand) {
+        const key = el.dataset.brand
+        if (key === 'accent' && !/^#[0-9a-f]{6}$/i.test(el.value)) return
+        state.brand[key] = el.value
+        if (key === 'mark') { main.querySelectorAll('[data-brand="mark"]').forEach((x) => { x.value = el.value }) }
+        renderSide(); updateBrand()
+      } else if (el.dataset.prod) { state.editing[el.dataset.prod] = el.value; if (el.dataset.prod === 'title') { main.querySelector('.main-head h4').textContent = el.value || 'Untitled product'; main.querySelector('#d-product-path').textContent = `/products/${slug(state.editing.category)}/${slug(el.value)}` } }
+    })
+    main.addEventListener('change', (e) => {
+      const el = e.target
+      if (el.dataset.filter) { state[el.dataset.filter === 'status' ? 'filter' : 'category'] = el.value; render(); main.querySelector(`[data-filter="${el.dataset.filter}"]`)?.focus() }
+      if (el.dataset.quoteStatus !== undefined) { state.quotes[+el.dataset.quoteStatus].status = el.value; render(); main.querySelector(`[data-quote-status="${el.dataset.quoteStatus}"]`)?.focus(); toast('Quote request status updated') }
+    })
+    main.addEventListener('keydown', (e) => {
+      const tab = e.target.closest('[role=tab]'); if (!tab || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return
+      e.preventDefault(); const all = [...tab.parentElement.querySelectorAll('[role=tab]')]; let i = all.indexOf(tab)
+      i = e.key === 'Home' ? 0 : e.key === 'End' ? all.length-1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length; all[i].click()
+    })
+    app.addEventListener('keydown', (e) => {
+      if (!app.classList.contains('nav-open') || !matchMedia('(max-width:640px)').matches) return
+      if (e.key === 'Escape') { e.preventDefault(); app.classList.remove('nav-open'); main.querySelector('.menu-toggle').focus() }
+      if (e.key === 'Tab') { const buttons = [...side.querySelectorAll('button')]; const i = buttons.indexOf(document.activeElement); if (e.shiftKey && i === 0) { e.preventDefault(); buttons.at(-1).focus() } else if (!e.shiftKey && i === buttons.length-1) { e.preventDefault(); buttons[0].focus() } }
+    })
+    // The real Admin uses Payload's native command palette. This local dialog mirrors navigation.
+    const dialog = document.createElement('dialog'); dialog.className = 'demo-command'; dialog.setAttribute('aria-label','Search Admin');
+    dialog.innerHTML = '<header>Search Admin <button type="button" aria-label="Close search">Esc</button></header><input type="search" aria-label="Search Admin destinations" role="combobox" aria-expanded="true" aria-controls="demo-command-results" aria-autocomplete="list" autocomplete="off"><div id="demo-command-results" role="listbox" aria-label="Admin destinations"></div>'
+    document.body.append(dialog)
+    const search = dialog.querySelector('input'), results = dialog.querySelector('[role=listbox]')
+    const destinations = [['dashboard','Dashboard'], ...GROUPS.flatMap(([,items]) => items)]
+    let hits = [], selected = 0
+    const drawSearch = () => { hits = destinations.filter(([,label]) => label.toLowerCase().includes(search.value.toLowerCase())).slice(0,8); selected = Math.min(selected,Math.max(0,hits.length-1)); results.innerHTML = hits.map(([key,label],i) => `<div id="demo-hit-${i}" data-hit="${i}" role="option" aria-selected="${i === selected}"><span>${label}</span><small>${GLOBALS.includes(key) ? 'Global' : 'Collection'}</small></div>`).join('') || '<p>No results</p>'; search.setAttribute('aria-activedescendant', hits.length ? `demo-hit-${selected}` : '') }
+    const choose = (i) => { if (!hits[i]) return; go(hits[i][0]); dialog.close(); main.querySelector('.demo-top [data-view]')?.focus(); document.querySelector('.stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto':'smooth',block:'center'}) }
+    function showSearch() { search.value = ''; selected = 0; drawSearch(); if (!dialog.open) dialog.showModal(); search.focus() }
+    dialog.querySelector('button').addEventListener('click',()=>dialog.close())
+    search.addEventListener('input',()=>{selected=0;drawSearch()})
+    search.addEventListener('keydown',(e)=>{ if (e.key === 'Enter') {e.preventDefault();choose(selected)} else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {e.preventDefault();selected=(selected+(e.key==='ArrowDown'?1:-1)+Math.max(hits.length,1))%Math.max(hits.length,1);drawSearch()} })
+    results.addEventListener('click',(e)=>{const row=e.target.closest('[data-hit]');if(row)choose(+row.dataset.hit)})
+    window.lunaDemo = {
+      setBrand(brandName,tagline,accent) { const example = BRANDS.find((b)=>b.name===brandName); Object.assign(state.brand,{name:brandName,tagline,accent,mark:example?.mark || 'tea'}); state.settingsTab='Brand';render();toast(`Site Settings: ${name()}`) },
+      addEnquiry(company,email) { state.quotes.unshift({name:company,email,company,productTitle:'Spring Green Tea',message:'Please send a quotation.',status:'New',createdAt:'Nov 29, 2026'});renderSide();if(state.view==='quote-requests'||state.view==='dashboard')render();toast('New quote request received') },
+      go, search: showSearch,
+    }
+    document.querySelectorAll('[data-brand-pick] .sw').forEach((el,i) => { el.innerHTML = mark(BRANDS[i]); el.style.background = 'none'; el.style.display = 'grid'; el.style.placeItems = 'center' })
+    render()
+  })()
+  </script>
+  <script>
+  (() => {
+    const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+    const demo = () => window.lunaDemo
+    const scrollToDemo = () => document.querySelector('.stage')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' })
+
+    // Brand picker -> re-brands the Admin demo
+    document.querySelectorAll('[data-brand-pick]').forEach((btn) => btn.addEventListener('click', () => {
+      const [name, tagline, accent] = btn.dataset.brandPick.split('|')
+      document.querySelectorAll('[data-brand-pick]').forEach((b) => { b.classList.toggle('on', b === btn); b.setAttribute('aria-checked', b === btn) })
+      demo()?.setBrand(name, tagline, accent); demo()?.go('site-settings'); scrollToDemo()
+    }))
+
+    // Category tree -> nested URLs
+    const tree = document.getElementById('tree')
+    if (tree) {
+      const T = [
+        { n: 'tea', kids: ['spring-green-tea', 'floral-jasmine', 'roasted-oolong'] },
+        { n: 'teaware', kids: ['ceramic-gaiwan', 'cast-iron-kettle'] },
+        { n: 'gift-sets', kids: ['travel-tea-set'] },
+      ]
+      const open = new Set(['/tea']); let sel = '/tea/spring-green-tea'
+      const draw = () => {
+        const out = []
+        const walk = (nodes, base, d) => nodes.forEach((node) => {
+          if (typeof node === 'string') { const path = `${base}/${node}`; out.push(`<button type="button" data-leaf="${path}" class="${sel === path ? 'sel' : ''}" style="padding-left:${8 + d * 18}px"><span class="car"></span>📦 ${node}</button>`); return }
+          const path = `${base}/${node.n}`; const isOpen = open.has(path)
+          out.push(`<button type="button" data-dir="${path}" aria-expanded="${isOpen}" style="padding-left:${8 + d * 18}px"><span class="car">›</span>📁 ${node.n}</button>`)
+          if (isOpen) walk(node.kids, path, d + 1)
+        })
+        walk(T, '', 0)
+        tree.innerHTML = out.join('') + `<div class="url-out">your-brand.com/products${sel}</div>`
+      }
+      tree.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return
+        if (b.dataset.dir) { open.has(b.dataset.dir) ? open.delete(b.dataset.dir) : open.add(b.dataset.dir) } else sel = b.dataset.leaf
+        draw(); tree.querySelector(`[data-${b.dataset.dir ? 'dir' : 'leaf'}="${b.dataset.dir || b.dataset.leaf}"]`)?.focus()
+      })
+      draw()
+    }
+
+    // Blog chart hover
+    const bars = document.getElementById('bars'); const tip = document.getElementById('bars-tip')
+    if (bars && tip) {
+      const months = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']; const vals = [3, 5, 4, 7, 6, 9, 11]; const max = Math.max(...vals)
+      bars.innerHTML = vals.map((v, i) => `<i tabindex="0" data-i="${i}" style="height:${(v / max) * 100}%" aria-label="${months[i]}: ${v} posts"></i>`).join('')
+      const show = (i) => { bars.querySelectorAll('i').forEach((x) => x.classList.toggle('on', +x.dataset.i === i)); tip.innerHTML = `<b>${vals[i]}</b>posts in ${months[i]}` }
+      bars.addEventListener('mouseover', (e) => { if (e.target.dataset.i) show(+e.target.dataset.i) })
+      bars.addEventListener('focusin', (e) => { if (e.target.dataset.i) show(+e.target.dataset.i) })
+      bars.addEventListener('mouseleave', () => show(vals.length - 1))
+      show(vals.length - 1)
+    }
+
+    // Enquiry form with fake Turnstile
+    const form = document.getElementById('enq'); const ts = document.getElementById('ts')
+    if (form && ts) {
+      const msg = form.querySelector('.msg')
+      ts.addEventListener('click', () => {
+        if (ts.classList.contains('done') || ts.classList.contains('spin')) return
+        ts.classList.remove('bad'); ts.classList.add('spin'); ts.querySelector('span').textContent = 'Verifying…'
+        setTimeout(() => { ts.classList.replace('spin', 'done'); ts.setAttribute('aria-pressed', 'true'); ts.querySelector('span').textContent = 'Demo check complete' }, 900)
+      })
+      form.addEventListener('submit', (e) => {
+        e.preventDefault()
+        const c = form.company, m = form.email
+        c.classList.toggle('bad', !c.value.trim()); m.classList.toggle('bad', !m.validity.valid || !m.value)
+        ts.classList.toggle('bad', !ts.classList.contains('done'))
+        if (!c.value.trim() || !m.value || !m.validity.valid) { msg.className = 'msg'; msg.textContent = 'Please fill in company and a valid email.'; return }
+        if (!ts.classList.contains('done')) { msg.className = 'msg'; msg.textContent = 'Please complete the human check.'; return }
+        demo()?.addEnquiry(c.value.trim(), m.value.trim())
+        msg.className = 'msg good'; msg.textContent = '✓ Sent. Check Quote Requests in the demo above. (Demo only, nothing is sent.)'
+        form.reset(); ts.className = 'ok'; ts.setAttribute('aria-pressed', 'false'); ts.querySelector('span').textContent = 'Simulate human check'
+      })
+    }
+
+    // Language switcher
+    const intl = document.getElementById('intl')
+    if (intl) {
+      const L = {
+        English: ['International', 'Multi-language content, region-aware routing, machine-translation backfill and consent-aware GTM. Switch the language.', 'en'],
+        '中文': ['国际化', '多语言内容、按地区路由、机器翻译回填，以及遵循用户同意的 GTM。试试切换语言。', 'zh'],
+        Deutsch: ['International', 'Mehrsprachige Inhalte, regionsbasiertes Routing, maschinelle Übersetzung und einwilligungsbasiertes GTM.', 'de'],
+        'Français': ['International', 'Contenu multilingue, routage par région, traduction automatique et GTM respectueux du consentement.', 'fr'],
+        'Español': ['Internacional', 'Contenido multilingüe, enrutamiento por región, traducción automática y GTM con consentimiento.', 'es'],
+        '日本語': ['多言語対応', '多言語コンテンツ、地域別ルーティング、機械翻訳の補完、同意に基づく GTM。', 'ja'],
+      }
+      const box = intl.querySelector('.langs'); let cur = 'English'
+      const draw = () => {
+        box.innerHTML = Object.keys(L).map((k) => `<button type="button" role="radio" aria-checked="${k === cur}" class="${k === cur ? 'on' : ''}" lang="${L[k][2]}">${k}</button>`).join('')
+        const [t, d, code] = L[cur]
+        intl.querySelectorAll('[data-i]').forEach((el) => { el.style.opacity = 0; el.lang = code })
+        setTimeout(() => { intl.querySelector('[data-i="t"]').textContent = t; intl.querySelector('[data-i="d"]').textContent = d; intl.querySelectorAll('[data-i]').forEach((el) => { el.style.opacity = 1 }) }, 160)
+      }
+      box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { cur = b.textContent; draw(); box.querySelector('.on')?.focus() } })
+      draw()
+    }
+
+    // Command palette -> navigates the Admin demo
+    const q = document.getElementById('pal-q'); const list = document.getElementById('pal-list')
+    if (q && list) {
+      const items = [
+        ['Site Settings', 'Global', 'site-settings'], ['Products', 'Collection', 'products'], ['Products › Drafts', 'Filter', 'products', 'Drafts'],
+        ['Product Categories', 'Collection', 'product-categories'], ['Blogs', 'Collection', 'blogs'], ['Blog Categories', 'Collection', 'blog-categories'], ['Case Studies', 'Collection', 'case-studies'], ['Media', 'Collection', 'media'],
+        ['Documents', 'Collection', 'documents'], ['Site Assets', 'Collection', 'site-assets'], ['Header', 'Global', 'header'], ['Footer', 'Global', 'footer'], ['Settings', 'Global', 'settings'], ['Quote Requests', 'Collection', 'quote-requests'], ['Pages', 'Collection', 'pages'], ['Users', 'Collection', 'users'],
+      ]
+      let hits = [], idx = 0
+      const hl = (s, t) => { if (!t) return esc(s); const i = s.toLowerCase().indexOf(t.toLowerCase()); return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + t.length)) + '</mark>' + esc(s.slice(i + t.length)) }
+      const draw = () => {
+        const t = q.value.trim(); hits = items.filter(([n, k]) => !t || (n + ' ' + k).toLowerCase().includes(t.toLowerCase())).slice(0, 4)
+        idx = Math.min(idx, Math.max(hits.length - 1, 0))
+        list.innerHTML = hits.length ? hits.map(([n, k], i) => `<div id="pal-hit-${i}" class="r ${i === idx ? 'on' : ''}" role="option" aria-selected="${i === idx}" data-i="${i}"><span>${hl(n, t)}</span><small>${k}</small></div>`).join('') : '<div class="none">No results</div>'
+        q.setAttribute('aria-activedescendant', hits.length ? `pal-hit-${idx}` : '')
+      }
+      const go = (i) => { const h = hits[i]; if (!h) return; demo()?.go(h[2], h[3]); q.value = ''; idx = 0; draw(); scrollToDemo() }
+      q.addEventListener('input', () => { idx = 0; draw() })
+      q.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); idx = (idx + 1) % Math.max(hits.length, 1); draw() }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); idx = (idx - 1 + hits.length) % Math.max(hits.length, 1); draw() }
+        else if (e.key === 'Enter') { e.preventDefault(); go(idx) }
+        else if (e.key === 'Escape') { q.value = ''; draw(); q.blur() }
+      })
+      list.addEventListener('mousemove', (e) => { const r = e.target.closest('[data-i]'); if (r && +r.dataset.i !== idx) { idx = +r.dataset.i; draw() } })
+      list.addEventListener('click', (e) => { const r = e.target.closest('[data-i]'); if (r) go(+r.dataset.i) })
+      document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); demo()?.search() } })
+      draw()
+    }
+
+    // Upgrade / rollback terminal
+    const ship = document.getElementById('ship')
+    if (ship) {
+      const btns = document.querySelectorAll('[data-ship]'); let ver = [1, 0, 0], prev = null
+      const v = (a) => 'v' + a.join('.')
+      const run = async (lines) => {
+        btns.forEach((b) => { b.disabled = true }); ship.innerHTML = ''
+        for (const l of lines) { ship.innerHTML += (ship.innerHTML ? '<br>' : '') + l; await new Promise((r) => setTimeout(r, 420)) }
+        btns.forEach((b) => { b.disabled = false }); btns[1].disabled = !prev
+      }
+      btns.forEach((b) => b.addEventListener('click', () => {
+        if (b.dataset.ship === 'upgrade') {
+          prev = ver.slice(); ver = [ver[0], ver[1] + 1, 0]
+          run([`<span class="d">$</span> IMAGE_TAG=${v(ver)} docker compose pull gjx-luna`, `<span class="y">↓</span> pulling image…`, `<span class="d">$</span> docker compose up -d --no-deps gjx-luna`, `<span class="g">✓</span> ${v(ver)} healthy`])
+        } else if (prev) {
+          const to = prev; prev = null
+          run([`<span class="d">$</span> IMAGE_TAG=${v(to)} docker compose pull gjx-luna`, `<span class="d">$</span> docker compose up -d --no-deps gjx-luna`, `<span class="g">✓</span> ${v(to)} healthy`]).then(() => { ver = to })
+          ver = to
+        }
+      }))
+      btns[1].disabled = true
+    }
+  })()
+  </script>
+  <script>
+  (() => {
+    const carousel = document.querySelector('.stack-carousel'), scroller = document.getElementById('stack-scroll')
+    if (!carousel || !scroller) return
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)'), pause = carousel.querySelector('[data-stack=pause]')
+    let paused = false, hovered = false, visible = false, previous = 0
+    const span = () => scroller.querySelector('.stack-set').getBoundingClientRect().width + 16
+    const move = (direction) => {
+      if (!reduced.matches) {
+        if (direction < 0 && scroller.scrollLeft < 245) scroller.scrollLeft += span()
+        if (direction > 0 && scroller.scrollLeft >= span()) scroller.scrollLeft -= span()
+      }
+      scroller.scrollBy({left: direction * 244, behavior: reduced.matches ? 'instant' : 'smooth'})
+    }
+    carousel.addEventListener('pointerenter', () => { hovered = true })
+    carousel.addEventListener('pointerleave', () => { hovered = false })
+    carousel.addEventListener('click', (e) => {
+      const action = e.target.closest('[data-stack]')?.dataset.stack
+      if (action === 'pause') { paused = !paused; pause.setAttribute('aria-pressed',paused); pause.textContent = paused ? 'Play carousel' : 'Pause carousel' }
+      else if (action === 'prev' || action === 'next') move(action === 'next' ? 1 : -1)
+    })
+    scroller.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); move(e.key === 'ArrowRight' ? 1 : -1) }
+      else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); scroller.scrollTo({left: e.key === 'Home' ? 0 : span()-scroller.clientWidth,behavior:'instant'}) }
+    })
+    reduced.addEventListener('change',()=>{scroller.scrollLeft=0;previous=0})
+    if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {visible=entry.isIntersecting},{rootMargin:'80px'}).observe(scroller)
+    else visible=true
+    const frame = (now) => {
+      if (visible && !document.hidden && !reduced.matches && !paused && !hovered && !carousel.contains(document.activeElement)) {
+        const width=span(); scroller.scrollLeft = (scroller.scrollLeft + Math.min(now-previous || 16,50)*.035) % width
+      }
+      previous=now; requestAnimationFrame(frame)
+    }
+    requestAnimationFrame(frame)
+    // Radio groups retain standard keyboard behavior, including arrow navigation.
+    document.querySelectorAll('[role=radiogroup]').forEach((group) => {
+      const sync = () => group.querySelectorAll('[role=radio]').forEach((b) => { b.tabIndex = b.getAttribute('aria-checked') === 'true' ? 0 : -1 })
+      new MutationObserver(sync).observe(group,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-checked']})
+      group.addEventListener('keydown',(e)=>{
+        if (!['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','Home','End'].includes(e.key)) return
+        const buttons=[...group.querySelectorAll('[role=radio]')], current=buttons.indexOf(e.target); if(current<0)return
+        e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(current+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)+buttons.length)%buttons.length
+        buttons[next].click();group.querySelector('[aria-checked=true]')?.focus()
+      })
+      sync()
+    })
+  })()
+  </script>
+  <script>
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' }) : null
+    document.querySelectorAll('.rv').forEach((el) => io ? io.observe(el) : el.classList.add('in'))
+    document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
+      const text = document.getElementById(btn.dataset.copy).innerText.split('\n').filter((l) => l.startsWith('$ ')).map((l) => l.slice(2).replace(/\s+#.*$/, '')).join('\n')
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied' } catch { btn.textContent = 'Press ⌘C' }
+      setTimeout(() => { btn.textContent = 'Copy' }, 1600)
+    }))
+  </script>
+</body>
+</html>
