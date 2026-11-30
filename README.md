@@ -11,8 +11,9 @@ system can power any brand. Content stays in your own database and object storag
 
 - **Brand-neutral by design** — every brand detail is configured in the Admin; deploy one instance
   per brand without forking code.
-- **Product catalogue** — nested categories, nested `/products` URLs, and product pages built from
-  configurable feature sections (banners, media + text, accordions, specs, downloads).
+- **Product catalogue** — ordered categories, `/products/<category>/<product>` URLs, and product
+  pages with specifications, downloadable documents, and configurable sections (media banners,
+  carousels, tabs, accordions, media + text, sandboxed custom code).
 - **Blog & case studies** — category tabs, per-page SEO, sharing, drafts, and scheduled publishing.
 - **Pages & navigation** — block-based page builder, Header and Footer managed as Globals with
   responsive mobile navigation.
@@ -89,6 +90,7 @@ corepack pnpm start               # Run a production build
 
 ## Documentation
 
+- [Feature reference](docs/features.md) — what each feature does, where it is managed in the Admin, and its code owner
 - [Development guide](docs/development.md) — media rules, testing profiles, migrations, styling ownership
 - [Deployment](docs/deployment.md) — server setup, environment variables, releases, backups
 - [Architecture](docs/architecture/) — design notes and upgrade checklists
